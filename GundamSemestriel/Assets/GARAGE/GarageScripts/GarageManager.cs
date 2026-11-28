@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,13 +9,41 @@ public class GarageManager : MonoBehaviour
 {
     private enum GarageStep
     {
+        MainMenu,
+        MechaFocus,
         BodyPartSelection,
         SetSelection,
         ItemSelection
     }
 
+    [Serializable]
+    public class MechaSlot
+    {
+        public MechaTestProto mecha;
+        public Transform cameraAnchor;
+    }
+
+    [Header("Données & Inventaire")]
     public MechaInventory inventory;
+    public MechaSlot[] mechaSlots;
+
+    [Header("Caméra")]
+    public Camera mainCamera;
+    public Transform mainMenuCameraAnchor;
+    public float cameraMoveDuration = 0.45f;
+    public bool loopMechaSwitch = true;
+
+    [Header("UI Menu Principal")]
+    public RectTransform topButtonsContainer;
+    public RectTransform bottomButtonsContainer;
+    public GameObject enterCustomizationButton;
+    public float uiSlideMargin = 120f;
+    public float uiSlideDuration = 0.35f;
+
+    [Header("UI Personnalisation")]
+    public MechaFocusInputZone mechaFocusInputZone;
     public GameObject uiBodyPart;
+    public GameObject backButton;
 
     [Header("Carousels")]
     public SwipeCarousel setCarousel;
@@ -23,14 +52,12 @@ public class GarageManager : MonoBehaviour
     [Header("UI Popups")]
     public SetInfoPopupUI setInfoPopup;
     public ItemInfoPopupUI itemInfoPopup;
-    
-    public MechaTestProto currentMecha;
-    
-    public Image backgroundOverlay; 
-    public float fadeDuration = 0.4f; 
-    private float maxAlpha;
-    private Coroutine fadeCoroutine;
-    
+    public MechaStatsPopupUI mechaStatsPopup;
+
+    [Header("Overlay")]
+    public Image backgroundOverlay;
+    public float fadeDuration = 0.4f;
+
     [Header("Anchors 3D")]
     public Transform torsoAnchor;
     public Transform headAnchor;
@@ -40,15 +67,41 @@ public class GarageManager : MonoBehaviour
     public Transform rightLegAnchor;
 
     private int currentMechaIndex = 0;
-    private GarageStep currentStep = GarageStep.BodyPartSelection;
+    private GarageStep currentStep = GarageStep.MainMenu;
     private MechaPartType currentPartType;
     private Transform currentAnchor;
 
     private List<SetData> currentOwnedSets = new List<SetData>();
     private List<ScriptableObject> currentFilteredItems = new List<ScriptableObject>();
 
+    private float maxAlpha;
+    private Coroutine fadeCoroutine;
+    private Coroutine cameraCoroutine;
+    private Coroutine menuUICoroutine;
+
+    private Vector2 topShownPos;
+    private Vector2 bottomShownPos;
+
+    private MechaTestProto CurrentMecha =>
+        (mechaSlots != null && currentMechaIndex >= 0 && currentMechaIndex < mechaSlots.Length)
+            ? mechaSlots[currentMechaIndex].mecha
+            : null;
+
     private void Start()
     {
+        if (mainCamera == null) mainCamera = Camera.main;
+
+        if (topButtonsContainer != null) topShownPos = topButtonsContainer.anchoredPosition;
+        if (bottomButtonsContainer != null) bottomShownPos = bottomButtonsContainer.anchoredPosition;
+
+        if (mechaFocusInputZone != null)
+        {
+            mechaFocusInputZone.OnClick += HandleMechaFocusClicked;
+            mechaFocusInputZone.OnSwipeLeft += HandleSwipeNextMecha;
+            mechaFocusInputZone.OnSwipeRight += HandleSwipePrevMecha;
+            mechaFocusInputZone.gameObject.SetActive(false);
+        }
+
         if (setCarousel != null)
         {
             setCarousel.OnItemClicked += HandleSetClicked;
@@ -63,34 +116,42 @@ public class GarageManager : MonoBehaviour
             itemCarousel.gameObject.SetActive(false);
         }
 
-        if (setInfoPopup != null)
-        {
-            setInfoPopup.HideImmediate();
-        }
-        
-        if (itemInfoPopup != null)
-        {
-            itemInfoPopup.HideImmediate();
-        }
-        
+        if (setInfoPopup != null) setInfoPopup.HideImmediate();
+        if (itemInfoPopup != null) itemInfoPopup.HideImmediate();
+
+        if (uiBodyPart != null) uiBodyPart.SetActive(false);
+        if (backButton != null) backButton.SetActive(false);
+        if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
+
         if (backgroundOverlay != null)
         {
             maxAlpha = backgroundOverlay.color.a;
             SetOverlayAlpha(0f);
-            backgroundOverlay.gameObject.SetActive(true); 
+            backgroundOverlay.gameObject.SetActive(true);
         }
 
-        if (currentMecha != null && inventory != null)
+        LoadAllMechasFromData();
+
+        if (mainCamera != null && mainMenuCameraAnchor != null)
         {
-            // InitializeDefaultMecha();
+            mainCamera.transform.SetPositionAndRotation(
+                mainMenuCameraAnchor.position,
+                mainMenuCameraAnchor.rotation
+            );
         }
-        
-        if (GlobalRuntimeDatas.Instance != null)
-            LoadMechaFromData(currentMechaIndex);
+
+        currentStep = GarageStep.MainMenu;
     }
 
     private void OnDestroy()
     {
+        if (mechaFocusInputZone != null)
+        {
+            mechaFocusInputZone.OnClick -= HandleMechaFocusClicked;
+            mechaFocusInputZone.OnSwipeLeft -= HandleSwipeNextMecha;
+            mechaFocusInputZone.OnSwipeRight -= HandleSwipePrevMecha;
+        }
+
         if (setCarousel != null)
         {
             setCarousel.OnItemClicked -= HandleSetClicked;
@@ -104,54 +165,154 @@ public class GarageManager : MonoBehaviour
         }
     }
 
-    public void GoBattle()
+    private void LoadAllMechasFromData()
     {
-        SaveMechaInData(currentMechaIndex);
-        SceneManager.LoadScene("Fight");
+        if (GlobalRuntimeDatas.Instance == null || mechaSlots == null) return;
+
+        int count = Mathf.Min(mechaSlots.Length, GlobalRuntimeDatas.Instance.mechas.Length);
+        for (int i = 0; i < count; i++)
+        {
+            LoadMechaFromData(i);
+        }
+    }
+
+    private void SaveAllMechasToData()
+    {
+        if (GlobalRuntimeDatas.Instance == null || mechaSlots == null) return;
+
+        int count = Mathf.Min(mechaSlots.Length, GlobalRuntimeDatas.Instance.mechas.Length);
+        for (int i = 0; i < count; i++)
+        {
+            SaveMechaInData(i);
+        }
     }
 
     private void LoadMechaFromData(int index)
     {
-        MechaTestProto mechaToLoad = GlobalRuntimeDatas.Instance.mechas[index];
-        
-        currentMecha.EquipPart(MechaPartType.Torse, mechaToLoad.GetEquippedPart(MechaPartType.Torse));
-        currentMecha.EquipPart(MechaPartType.Tete, mechaToLoad.GetEquippedPart(MechaPartType.Tete));
-        currentMecha.EquipPart(MechaPartType.BrasGauche, mechaToLoad.GetEquippedPart(MechaPartType.BrasGauche));
-        currentMecha.EquipPart(MechaPartType.BrasDroit, mechaToLoad.GetEquippedPart(MechaPartType.BrasDroit));
-        currentMecha.EquipPart(MechaPartType.JambeGauche, mechaToLoad.GetEquippedPart(MechaPartType.JambeGauche));
-        currentMecha.EquipPart(MechaPartType.JambeDroite, mechaToLoad.GetEquippedPart(MechaPartType.JambeDroite));
-    }
-    
-    private void SaveMechaInData(int index)
-    {
-        MechaTestProto mechaToSave = GlobalRuntimeDatas.Instance.mechas[index];
-        
-        mechaToSave.EquipPart(MechaPartType.Torse, currentMecha.GetEquippedPart(MechaPartType.Torse));
-        mechaToSave.EquipPart(MechaPartType.Tete, currentMecha.GetEquippedPart(MechaPartType.Tete));
-        mechaToSave.EquipPart(MechaPartType.BrasGauche, currentMecha.GetEquippedPart(MechaPartType.BrasGauche));
-        mechaToSave.EquipPart(MechaPartType.BrasDroit, currentMecha.GetEquippedPart(MechaPartType.BrasDroit));
-        mechaToSave.EquipPart(MechaPartType.JambeGauche, currentMecha.GetEquippedPart(MechaPartType.JambeGauche));
-        mechaToSave.EquipPart(MechaPartType.JambeDroite, currentMecha.GetEquippedPart(MechaPartType.JambeDroite));
+        MechaTestProto target = mechaSlots[index].mecha;
+        MechaTestProto source = GlobalRuntimeDatas.Instance.mechas[index];
+        if (target == null || source == null) return;
+
+        CopyMechaParts(source, target);
     }
 
-    private void InitializeDefaultMecha()
+    private void SaveMechaInData(int index)
     {
-        if (currentMecha.BaseData == null && inventory.torses.Count > 0) currentMecha.EquipPart(MechaPartType.Torse, inventory.torses[0]);
-        if (currentMecha.GetEquippedPart(MechaPartType.Tete) == null && inventory.tetes.Count > 0) currentMecha.EquipPart(MechaPartType.Tete, inventory.tetes[0]);
-        if (currentMecha.GetEquippedPart(MechaPartType.BrasGauche) == null && inventory.brasGauches.Count > 0) currentMecha.EquipPart(MechaPartType.BrasGauche, inventory.brasGauches[0]);
-        if (currentMecha.GetEquippedPart(MechaPartType.BrasDroit) == null && inventory.brasDroits.Count > 0) currentMecha.EquipPart(MechaPartType.BrasDroit, inventory.brasDroits[0]);
-        if (currentMecha.GetEquippedPart(MechaPartType.JambeGauche) == null && inventory.jambesGauches.Count > 0) currentMecha.EquipPart(MechaPartType.JambeGauche, inventory.jambesGauches[0]);
-        if (currentMecha.GetEquippedPart(MechaPartType.JambeDroite) == null && inventory.jambesDroites.Count > 0) currentMecha.EquipPart(MechaPartType.JambeDroite, inventory.jambesDroites[0]);
+        MechaTestProto source = mechaSlots[index].mecha;
+        MechaTestProto target = GlobalRuntimeDatas.Instance.mechas[index];
+        if (source == null || target == null) return;
+
+        CopyMechaParts(source, target);
     }
-    
+
+    private void CopyMechaParts(MechaTestProto from, MechaTestProto to)
+    {
+        to.EquipPart(MechaPartType.Torse, from.GetEquippedPart(MechaPartType.Torse));
+        to.EquipPart(MechaPartType.Tete, from.GetEquippedPart(MechaPartType.Tete));
+        to.EquipPart(MechaPartType.BrasGauche, from.GetEquippedPart(MechaPartType.BrasGauche));
+        to.EquipPart(MechaPartType.BrasDroit, from.GetEquippedPart(MechaPartType.BrasDroit));
+        to.EquipPart(MechaPartType.JambeGauche, from.GetEquippedPart(MechaPartType.JambeGauche));
+        to.EquipPart(MechaPartType.JambeDroite, from.GetEquippedPart(MechaPartType.JambeDroite));
+    }
+
+    public void GoBattle()
+    {
+        SaveAllMechasToData();
+        SceneManager.LoadScene("Fight");
+    }
+
+    public void OpenCustomization() => EnterMechaFocus(0);
+
+    public void EnterMechaFocus(int mechaIndex)
+    {
+        if (mechaSlots == null || mechaIndex < 0 || mechaIndex >= mechaSlots.Length) return;
+
+        currentMechaIndex = mechaIndex;
+        currentStep = GarageStep.MechaFocus;
+
+        if (enterCustomizationButton != null) enterCustomizationButton.SetActive(false);
+        if (uiBodyPart != null) uiBodyPart.SetActive(false);
+        if (backButton != null) backButton.SetActive(true);
+        if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
+
+        SlideMainMenuUI(show: false);
+        FocusCameraOnCurrentMecha();
+        SyncStatsPopupTarget();
+    }
+
+    private void HandleSwipeNextMecha() => SwitchMecha(1);
+    private void HandleSwipePrevMecha() => SwitchMecha(-1);
+
+    private void SwitchMecha(int direction)
+    {
+        if (currentStep != GarageStep.MechaFocus) return;
+        if (mechaSlots == null || mechaSlots.Length <= 1) return;
+
+        int nextIndex = currentMechaIndex + direction;
+
+        if (loopMechaSwitch)
+        {
+            nextIndex = (nextIndex + mechaSlots.Length) % mechaSlots.Length;
+        }
+        else
+        {
+            nextIndex = Mathf.Clamp(nextIndex, 0, mechaSlots.Length - 1);
+            if (nextIndex == currentMechaIndex) return;
+        }
+
+        currentMechaIndex = nextIndex;
+        FocusCameraOnCurrentMecha();
+        SyncStatsPopupTarget();
+    }
+
+    private void HandleMechaFocusClicked()
+    {
+        if (currentStep != GarageStep.MechaFocus) return;
+
+        currentStep = GarageStep.BodyPartSelection;
+
+        if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(false);
+        if (uiBodyPart != null) uiBodyPart.SetActive(true);
+    }
+
+    private void ReturnToMainMenu()
+    {
+        currentStep = GarageStep.MainMenu;
+
+        if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(false);
+        if (uiBodyPart != null) uiBodyPart.SetActive(false);
+        if (backButton != null) backButton.SetActive(false);
+        if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
+        if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
+
+        SlideMainMenuUI(show: true);
+        MoveCameraTo(mainMenuCameraAnchor);
+    }
+
+    private void FocusCameraOnCurrentMecha()
+    {
+        Transform targetAnchor = mechaSlots[currentMechaIndex].cameraAnchor;
+        MoveCameraTo(targetAnchor);
+    }
+
+    private void SyncStatsPopupTarget()
+    {
+        if (mechaStatsPopup != null && CurrentMecha != null)
+        {
+            mechaStatsPopup.SetTargetMecha(CurrentMecha);
+        }
+    }
+
     public void SelectBodyPart(MechaPartType partToLoad)
     {
+        if (CurrentMecha == null) return;
+
         currentPartType = partToLoad;
         currentAnchor = GetAnchorForPart(partToLoad);
 
         if (currentAnchor == null)
         {
-            Debug.LogWarning($"Anchor pas assigné !");
+            Debug.LogWarning("Anchor pas assigné !");
             return;
         }
 
@@ -161,7 +322,8 @@ public class GarageManager : MonoBehaviour
     private void OpenSetCarousel()
     {
         if (itemInfoPopup != null) itemInfoPopup.Hide();
-        
+        if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
+
         List<SetData> rawOwnedSets = inventory.GetOwnedSetsForPart(currentPartType);
         currentOwnedSets.Clear();
         List<GameObject> setPrefabs = new List<GameObject>();
@@ -179,7 +341,7 @@ public class GarageManager : MonoBehaviour
         if (setPrefabs.Count == 0) return;
 
         int startIndex = 0;
-        SetData equippedSet = GetSetFromData(currentMecha.GetEquippedPart(currentPartType));
+        SetData equippedSet = GetSetFromData(CurrentMecha.GetEquippedPart(currentPartType));
         if (equippedSet != null)
         {
             int foundIndex = currentOwnedSets.IndexOf(equippedSet);
@@ -200,13 +362,13 @@ public class GarageManager : MonoBehaviour
 
     private void HandleSetFocused(int setIndex)
     {
-        if (setInfoPopup == null) return;
+        if (setInfoPopup == null || CurrentMecha == null) return;
         if (setIndex < 0 || setIndex >= currentOwnedSets.Count) return;
 
         SetData focusedSet = currentOwnedSets[setIndex];
-        int currentCount = currentMecha.GetEquippedSetCount(focusedSet);
+        int currentCount = CurrentMecha.GetEquippedSetCount(focusedSet);
 
-        SetData equippedSlotSet = GetSetFromData(currentMecha.GetEquippedPart(currentPartType));
+        SetData equippedSlotSet = GetSetFromData(CurrentMecha.GetEquippedPart(currentPartType));
         int projectedCount = (equippedSlotSet == focusedSet) ? currentCount : currentCount + 1;
 
         setInfoPopup.ShowOrRefresh(focusedSet, currentCount, projectedCount);
@@ -227,7 +389,7 @@ public class GarageManager : MonoBehaviour
         }
 
         int startIndex = 0;
-        ScriptableObject equippedPart = currentMecha.GetEquippedPart(currentPartType);
+        ScriptableObject equippedPart = CurrentMecha.GetEquippedPart(currentPartType);
         if (equippedPart != null)
         {
             int foundIndex = currentFilteredItems.IndexOf(equippedPart);
@@ -247,12 +409,12 @@ public class GarageManager : MonoBehaviour
 
     private void HandleItemFocused(int itemIndex)
     {
-        if (itemInfoPopup == null) return;
+        if (itemInfoPopup == null || CurrentMecha == null) return;
         if (itemIndex < 0 || itemIndex >= currentFilteredItems.Count) return;
 
         ScriptableObject focusedItem = currentFilteredItems[itemIndex];
-        EntityRuntimeData currentStats = currentMecha.GetCalculatedStats();
-        EntityRuntimeData simulatedStats = currentMecha.GetSimulatedStats(currentPartType, focusedItem);
+        EntityRuntimeData currentStats = CurrentMecha.GetCalculatedStats();
+        EntityRuntimeData simulatedStats = CurrentMecha.GetSimulatedStats(currentPartType, focusedItem);
 
         itemInfoPopup.ShowOrRefresh(currentStats, simulatedStats, focusedItem);
     }
@@ -260,8 +422,8 @@ public class GarageManager : MonoBehaviour
     private void HandleItemClicked(int itemIndex)
     {
         ScriptableObject selectedData = currentFilteredItems[itemIndex];
-    
-        currentMecha.EquipPart(currentPartType, selectedData);
+
+        CurrentMecha.EquipPart(currentPartType, selectedData);
 
         if (itemInfoPopup != null) itemInfoPopup.Hide();
 
@@ -271,26 +433,121 @@ public class GarageManager : MonoBehaviour
 
         currentStep = GarageStep.BodyPartSelection;
         FadeOverlayTo(0f);
-    
-        currentMecha.DisplayCalculatedStats();
+
+        CurrentMecha.DisplayCalculatedStats();
     }
 
     public void GoBack()
     {
-        if (currentStep == GarageStep.ItemSelection)
+        switch (currentStep)
         {
-            OpenSetCarousel();
-        }
-        else if (currentStep == GarageStep.SetSelection)
-        {
-            if (setInfoPopup != null) setInfoPopup.Hide();
+            case GarageStep.ItemSelection:
+                OpenSetCarousel();
+                break;
 
-            setCarousel.ClearCarousel();
-            setCarousel.gameObject.SetActive(false);
-            uiBodyPart.SetActive(true);
-            currentStep = GarageStep.BodyPartSelection;
-            FadeOverlayTo(0f);
+            case GarageStep.SetSelection:
+                if (setInfoPopup != null) setInfoPopup.Hide();
+                setCarousel.ClearCarousel();
+                setCarousel.gameObject.SetActive(false);
+                uiBodyPart.SetActive(true);
+                currentStep = GarageStep.BodyPartSelection;
+                FadeOverlayTo(0f);
+                break;
+
+            case GarageStep.BodyPartSelection:
+                if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
+                uiBodyPart.SetActive(false);
+                if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
+                currentStep = GarageStep.MechaFocus;
+                break;
+
+            case GarageStep.MechaFocus:
+                ReturnToMainMenu();
+                break;
         }
+    }
+
+    private void MoveCameraTo(Transform targetAnchor)
+    {
+        if (mainCamera == null || targetAnchor == null) return;
+
+        if (cameraCoroutine != null) StopCoroutine(cameraCoroutine);
+        cameraCoroutine = StartCoroutine(MoveCameraRoutine(targetAnchor));
+    }
+
+    private IEnumerator MoveCameraRoutine(Transform targetAnchor)
+    {
+        Vector3 startPos = mainCamera.transform.position;
+        Quaternion startRot = mainCamera.transform.rotation;
+        float elapsed = 0f;
+
+        while (elapsed < cameraMoveDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = cameraMoveDuration > 0f ? Mathf.Clamp01(elapsed / cameraMoveDuration) : 1f;
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            mainCamera.transform.position = Vector3.Lerp(startPos, targetAnchor.position, easedT);
+            mainCamera.transform.rotation = Quaternion.Slerp(startRot, targetAnchor.rotation, easedT);
+            yield return null;
+        }
+
+        mainCamera.transform.SetPositionAndRotation(targetAnchor.position, targetAnchor.rotation);
+        cameraCoroutine = null;
+    }
+
+    private void SlideMainMenuUI(bool show)
+    {
+        if (menuUICoroutine != null) StopCoroutine(menuUICoroutine);
+        menuUICoroutine = StartCoroutine(SlideMainMenuUIRoutine(show));
+    }
+
+    private IEnumerator SlideMainMenuUIRoutine(bool show)
+    {
+        if (show)
+        {
+            if (topButtonsContainer != null) topButtonsContainer.gameObject.SetActive(true);
+            if (bottomButtonsContainer != null) bottomButtonsContainer.gameObject.SetActive(true);
+        }
+
+        Vector2 topStart = topButtonsContainer != null ? topButtonsContainer.anchoredPosition : Vector2.zero;
+        Vector2 bottomStart = bottomButtonsContainer != null ? bottomButtonsContainer.anchoredPosition : Vector2.zero;
+
+        float topOffset = topButtonsContainer != null ? topButtonsContainer.rect.height + uiSlideMargin : 0f;
+        float bottomOffset = bottomButtonsContainer != null ? bottomButtonsContainer.rect.height + uiSlideMargin : 0f;
+
+        Vector2 topTarget = show ? topShownPos : topShownPos + Vector2.up * topOffset;
+        Vector2 bottomTarget = show ? bottomShownPos : bottomShownPos + Vector2.down * bottomOffset;
+
+        float elapsed = 0f;
+        while (elapsed < uiSlideDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = uiSlideDuration > 0f ? Mathf.Clamp01(elapsed / uiSlideDuration) : 1f;
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            if (topButtonsContainer != null)
+                topButtonsContainer.anchoredPosition = Vector2.Lerp(topStart, topTarget, easedT);
+
+            if (bottomButtonsContainer != null)
+                bottomButtonsContainer.anchoredPosition = Vector2.Lerp(bottomStart, bottomTarget, easedT);
+
+            yield return null;
+        }
+
+        if (topButtonsContainer != null)
+        {
+            topButtonsContainer.anchoredPosition = topTarget;
+            if (!show) topButtonsContainer.gameObject.SetActive(false);
+        }
+
+        if (bottomButtonsContainer != null)
+        {
+            bottomButtonsContainer.anchoredPosition = bottomTarget;
+            if (!show) bottomButtonsContainer.gameObject.SetActive(false);
+        }
+
+        menuUICoroutine = null;
     }
 
     private Transform GetAnchorForPart(MechaPartType partType)
@@ -325,11 +582,8 @@ public class GarageManager : MonoBehaviour
     private void FadeOverlayTo(float targetAlpha)
     {
         if (backgroundOverlay == null) return;
-        
-        if (fadeCoroutine != null)
-        {
-            StopCoroutine(fadeCoroutine);
-        }
+
+        if (fadeCoroutine != null) StopCoroutine(fadeCoroutine);
         fadeCoroutine = StartCoroutine(FadeRoutine(targetAlpha));
     }
 

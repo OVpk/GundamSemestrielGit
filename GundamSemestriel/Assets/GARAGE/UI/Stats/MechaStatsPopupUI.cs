@@ -210,4 +210,13 @@ public class MechaStatsPopupUI : MonoBehaviour
         gameObject.SetActive(false);
         animCoroutine = null;
     }
+    
+    public void SetTargetMecha(MechaTestProto mecha)
+    {
+        targetMecha = mecha;
+        if (IsOpen)
+        {
+            Refresh();
+        }
+    }
 }
