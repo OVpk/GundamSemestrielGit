@@ -7,7 +7,6 @@ public readonly struct EntityRuntimeData
     public int CritRate { get; }
     public int CritDamage { get; }
 
-    //TO DO LE METTRE EN PRIVATE ET GERER LES ASSEMBLY DEF
     public EntityRuntimeData(int hp, int attack, int def, int speed, int critRate, int critDamage)
     {
         Hp = hp;

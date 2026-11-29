@@ -27,4 +27,9 @@ public abstract class SkillData : ScriptableObject
     public string SkillName => skillName;
     public string Description => description;
     public float Cooldown => cooldown;
+    
+    public virtual void Execute(SkillContext context)
+    {
+        Debug.Log($"[Skill] {context.Caster.Name} déclenche '{SkillName}' ({GetType().Name}) - Cooldown : {Cooldown}s");
+    }
 }

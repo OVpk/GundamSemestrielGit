@@ -26,6 +26,15 @@ public class MechaTestProto : MonoBehaviour
         leftLegModule, 
         rightLegModule 
     };
+    
+    [SerializeField] private SkillData equippedSkill;
+
+    public SkillData EquippedSkill => equippedSkill;
+
+    public void EquipSkill(SkillData skill)
+    {
+        equippedSkill = skill;
+    }
 
     public ScriptableObject GetEquippedPart(MechaPartType partType)
     {

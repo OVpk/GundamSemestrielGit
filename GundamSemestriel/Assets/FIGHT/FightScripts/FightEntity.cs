@@ -7,6 +7,11 @@ public class FightEntity
 {
     public event Action<FightEntity> OnDeath;
     public event Action<FightEntity, int, bool> OnDamaged; //ETHAN
+    public event Action<FightEntity, int> OnHealed;
+    
+    public event Action<FightEntity, StatModifier> OnModifierAdded;
+    public event Action<FightEntity, StatModifier> OnModifierRemoved;
+    
     public bool IsDead => CurrentHp <= 0;
     public EntityRuntimeData BaseStats { get; private set; }
     
@@ -21,11 +26,16 @@ public class FightEntity
 
     public string Name { get; private set; }
     
-    public FightEntity(EntityRuntimeData baseStats, string name = "???")
+    public SkillData EquippedSkill { get; private set; }
+    private float nextSkillReadyTime;
+    
+    public FightEntity(EntityRuntimeData baseStats, string name = "???", SkillData equippedSkill = null)
     {
         BaseStats = baseStats;
         Name = name;
         CurrentHp = BaseStats.Hp;
+        EquippedSkill = equippedSkill;
+        nextSkillReadyTime = 0f;
     }
     
     private int GetEffectiveStat(int baseStatValue, Stat statType)
@@ -84,11 +94,44 @@ public class FightEntity
         if (IsDead)
             Die();
     }
+    
+    public void TakeSkillDamage(float baseDamage, FightEntity attacker, bool canCrit, bool ignoreDefense)
+    {
+        if (IsDead || baseDamage <= 0f) return;
+
+        float damage = ignoreDefense
+            ? baseDamage
+            : Mathf.Max(1f, (baseDamage * 245f) / ((6f * Def) + 80f) - 12.5f);
+
+        bool isCrit = canCrit && attacker != null && Random.Range(0f, 100f) < attacker.CritRate;
+        if (isCrit && attacker.CritDamage > 0)
+        {
+            damage *= attacker.CritDamage / 100f;
+        }
+
+        int actualDamage = Mathf.Max(1, Mathf.RoundToInt(damage));
+
+        CurrentHp = Mathf.Max(0, CurrentHp - actualDamage);
+        Debug.Log($"[Skill] {Name} subit {actualDamage} dégâts{(isCrit ? " (CRIT)" : "")}{(ignoreDefense ? " (Ignore Def)" : $" (Def: {Def})")} → PV : {CurrentHp}/{BaseStats.Hp}");
+
+        OnDamaged?.Invoke(this, actualDamage, isCrit);
+
+        if (IsDead)
+            Die();
+    }
 
     public void Heal(int amount)
     {
-        if (IsDead) return;
+        if (IsDead || amount <= 0) return;
+
+        int previousHp = CurrentHp;
         CurrentHp = Mathf.Min(BaseStats.Hp, CurrentHp + amount);
+        int actualHeal = CurrentHp - previousHp;
+
+        Debug.Log($"[Combat] {Name} récupère {actualHeal} PV (demandé : {amount}) → PV : {CurrentHp}/{BaseStats.Hp}");
+
+        if (actualHeal > 0)
+            OnHealed?.Invoke(this, actualHeal);
     }
 
     private void Die() => OnDeath?.Invoke(this);
@@ -99,7 +142,20 @@ public class FightEntity
     
     public void AddModifier(StatModifier modifier)
     {
+        if (modifier == null) return;
+
         activeModifiers.Add(modifier);
+        OnModifierAdded?.Invoke(this, modifier);
+    }
+
+    public void RemoveModifier(StatModifier modifier)
+    {
+        if (modifier == null) return;
+
+        if (activeModifiers.Remove(modifier))
+        {
+            OnModifierRemoved?.Invoke(this, modifier);
+        }
     }
 
     public void TickTurnEnd()
@@ -115,4 +171,18 @@ public class FightEntity
     }
 
     #endregion
+
+
+    #region Competence
+
+    public bool IsSkillReady => EquippedSkill != null && !IsDead && Time.time >= nextSkillReadyTime - 0.05f;
+    
+    public void StartSkillCooldown()
+    {
+        if (EquippedSkill == null) return;
+        nextSkillReadyTime = Time.time + EquippedSkill.Cooldown;
+    }
+
+    #endregion
+    
 }

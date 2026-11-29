@@ -13,6 +13,9 @@ public class FightManager : MonoBehaviour
     public bool manualMode = false;
     [SerializeField] private EnemyData[] enemyDatas = new EnemyData[3];
     
+    [Header("Visuels Ennemis")]
+    [SerializeField] private GameObject[] enemyVisuals = new GameObject[3];
+    
     [SerializeField] private float targetSwitchInterval = 5f;
     
     public FightEntity[] PlayerTeam { get; private set; } = new FightEntity[3];
@@ -22,6 +25,10 @@ public class FightManager : MonoBehaviour
     private int currentTargetPlayerIndex;
 
     private bool isBattleActive;
+    
+    // COMPETENCES
+    public event Action<FightEntity, SkillData> OnSkillTriggered;
+    public bool IsBattleActive => isBattleActive;
 
     private void Start()
     {
@@ -56,6 +63,7 @@ public class FightManager : MonoBehaviour
             currentMecha.EquipPart(MechaPartType.BrasDroit, mechaToLoad.GetEquippedPart(MechaPartType.BrasDroit));
             currentMecha.EquipPart(MechaPartType.JambeGauche, mechaToLoad.GetEquippedPart(MechaPartType.JambeGauche));
             currentMecha.EquipPart(MechaPartType.JambeDroite, mechaToLoad.GetEquippedPart(MechaPartType.JambeDroite));
+            currentMecha.EquipSkill(mechaToLoad.EquippedSkill);
         }
     }
 
@@ -69,7 +77,7 @@ public class FightManager : MonoBehaviour
                     PlayerTeam[i].OnDeath -= HandlePlayerDeath;
 
                 var runtimeData = new EntityRuntimeData(playerMechas[i].BaseData, playerMechas[i].Modules);
-                PlayerTeam[i] = new FightEntity(runtimeData, playerMechas[i].name);
+                PlayerTeam[i] = new FightEntity(runtimeData, playerMechas[i].name, playerMechas[i].EquippedSkill);
                 
                 PlayerTeam[i].OnDeath += HandlePlayerDeath;
             }
@@ -267,8 +275,33 @@ public class FightManager : MonoBehaviour
         }
     }
     
-    [Header("Visuels Ennemis")]
-    [SerializeField] private GameObject[] enemyVisuals = new GameObject[3];
     
     
+    public bool TryTriggerSkill(MechaTestProto mecha)
+    {
+        FightEntity caster = GetPlayerEntity(mecha);
+        return TryTriggerSkill(caster);
+    }
+
+    public bool TryTriggerSkill(FightEntity caster)
+    {
+        if (!isBattleActive || caster == null || !caster.IsSkillReady)
+            return false;
+
+        bool isPlayer = Array.IndexOf(PlayerTeam, caster) >= 0;
+
+        FightEntity[] allies = isPlayer ? PlayerTeam : EnemyTeam;
+        FightEntity[] enemies = isPlayer ? EnemyTeam : PlayerTeam;
+        FightEntity currentTarget = isPlayer
+            ? EnemyTeam[currentTargetEnemyIndex]
+            : PlayerTeam[currentTargetPlayerIndex];
+
+        SkillContext context = new SkillContext(caster, allies, enemies, currentTarget, this);
+
+        caster.StartSkillCooldown();
+        caster.EquippedSkill.Execute(context);
+        OnSkillTriggered?.Invoke(caster, caster.EquippedSkill);
+
+        return true;
+    }
 }
