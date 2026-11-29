@@ -16,7 +16,6 @@ MonoBehaviour:
   <Attack>k__BackingField: 15
   <Def>k__BackingField: 20
   <Speed>k__BackingField: 40
-  <CritRate>k__BackingField: 25
-  <CritDamage>k__BackingField: 160
-  prefab: {fileID: 5797030679254940401, guid: 65f20baf2980a744a9476e39ce667c25, type: 3}
+  <CritRate>k__BackingField: 10
+  <CritDamage>k__BackingField: 140
   <Set>k__BackingField: {fileID: 11400000, guid: e073f5f694042954584e268e2ca3617d, type: 2}

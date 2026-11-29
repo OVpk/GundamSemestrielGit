@@ -15,13 +15,13 @@ MonoBehaviour:
   <SetName>k__BackingField: Set Offensif
   <SetBonus>k__BackingField:
   - <RequiredSetNb>k__BackingField: 2
-    <Description>k__BackingField: Description Test Palier 1
+    <Description>k__BackingField: Augment mecha's attack by 20
     <SubStat>k__BackingField:
       <AdditiveType>k__BackingField: 0
       <StatValue>k__BackingField: 20
       <Stat>k__BackingField: 1
   - <RequiredSetNb>k__BackingField: 3
-    <Description>k__BackingField: Description Test Palier 1
+    <Description>k__BackingField: Augment mecha's attack by 30
     <SubStat>k__BackingField:
       <AdditiveType>k__BackingField: 0
       <StatValue>k__BackingField: 30
