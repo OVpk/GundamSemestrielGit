@@ -39,19 +39,31 @@ public class LifeBar : MonoBehaviour
         if (damagesVisualizer == null) damagesVisualizer = GetComponentInChildren<DamagesVisualizer>();
         
         FightManager.OnFMReady += LinkEntity;
+        if (isEnemy)
+            FightManager.OnWaveChanged += HandleWaveChanged;
     }
 
     private void Start()
     {
         InitColors();
-        lifeBar.fillAmount = 1f;
-        damageBar.fillAmount = 1f;
+        if (_entity == null)
+        {
+            lifeBar.fillAmount = 1f;
+            damageBar.fillAmount = 1f;
+        }
+    }
+
+    private void HandleWaveChanged(int waveNumber)
+    {
+        LinkEntity();
     }
 
     private void LinkEntity()
     {
         if (_entity != null)
             _entity.OnDamaged -= HandleDamaged;
+
+        damageBar.DOKill();
         
         if (fightManager == null && enemy != null) fightManager = enemy.fightManager;
         if (fightManager == null)
@@ -62,23 +74,42 @@ public class LifeBar : MonoBehaviour
         
         if (isEnemy)
         {
-            _entity = fightManager.EnemyTeam[enemy.enemySlotIndex];
+            if (enemy != null && enemy.enemySlotIndex >= 0 && enemy.enemySlotIndex < fightManager.EnemyTeam.Length)
+                _entity = fightManager.EnemyTeam[enemy.enemySlotIndex];
+            else
+                _entity = null;
         }
         else
         {
             _entity = fightManager.GetPlayerEntity(mecha);
         }
-        
-        _maxLife = _entity.BaseStats.Hp;
+
+        if (_entity == null)
+        {
+            SetBarVisible(false);
+            return;
+        }
+
+        SetBarVisible(true);
+        _maxLife = Mathf.Max(1f, _entity.BaseStats.Hp);
         _entity.OnDamaged += HandleDamaged;
 
-        lifeBar.fillAmount = _entity.CurrentHp / _maxLife;
-        damageBar.fillAmount = lifeBar.fillAmount;
+        float ratio = _entity.CurrentHp / _maxLife;
+        lifeBar.fillAmount = ratio;
+        damageBar.fillAmount = ratio;
+    }
+
+    private void SetBarVisible(bool visible)
+    {
+        if (back != null) back.enabled = visible;
+        if (lifeBar != null) lifeBar.enabled = visible;
+        if (damageBar != null) damageBar.enabled = visible;
     }
 
     private void OnDestroy()
     {
         FightManager.OnFMReady -= LinkEntity;
+        FightManager.OnWaveChanged -= HandleWaveChanged;
 
         if (_entity != null)
             _entity.OnDamaged -= HandleDamaged;
@@ -106,10 +137,4 @@ public class LifeBar : MonoBehaviour
         damageBar.DOFillAmount(ratio, damagesLifeAnimTime).SetDelay(damagesLifeAnimDelay);
     }
 
-    // DEBUG
-    [ContextMenu("Test Take Damage")]
-    public void TestDamage()
-    {
-        if (_entity != null) _entity.TakeDamage(10);
-    }
 }

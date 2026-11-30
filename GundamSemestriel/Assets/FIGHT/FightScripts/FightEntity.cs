@@ -177,6 +177,8 @@ public class FightEntity
 
     public bool IsSkillReady => EquippedSkill != null && !IsDead && Time.time >= nextSkillReadyTime - 0.05f;
     
+    public float RemainingSkillCooldown => Mathf.Max(0f, nextSkillReadyTime - Time.time);
+    
     public void StartSkillCooldown()
     {
         if (EquippedSkill == null) return;

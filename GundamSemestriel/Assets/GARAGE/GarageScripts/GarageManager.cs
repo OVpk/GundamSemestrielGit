@@ -31,6 +31,8 @@ public class GarageManager : MonoBehaviour
     public Camera mainCamera;
     public Transform mainMenuCameraAnchor;
     public float cameraMoveDuration = 0.45f;
+    public float editCameraFOV = 45f;
+    public float fovTransitionDuration = 0.35f;
     public bool loopMechaSwitch = true;
 
     [Header("UI Menu Principal")]
@@ -48,6 +50,13 @@ public class GarageManager : MonoBehaviour
     [Header("Carousels")]
     public SwipeCarousel setCarousel;
     public SwipeCarousel itemCarousel;
+    public bool loopSetCarousel = false;
+    public bool loopItemCarousel = false;
+
+    [Header("UI Indications de Swipe")]
+    public SwipeHintUI mechaSelectionSwipeHint;
+    public SwipeHintUI setCarouselSwipeHint;
+    public SwipeHintUI itemCarouselSwipeHint;
 
     [Header("UI Popups")]
     public SetInfoPopupUI setInfoPopup;
@@ -75,8 +84,10 @@ public class GarageManager : MonoBehaviour
     private List<ScriptableObject> currentFilteredItems = new List<ScriptableObject>();
 
     private float maxAlpha;
+    private float defaultFOV;
     private Coroutine fadeCoroutine;
     private Coroutine cameraCoroutine;
+    private Coroutine fovCoroutine;
     private Coroutine menuUICoroutine;
 
     private Vector2 topShownPos;
@@ -90,6 +101,7 @@ public class GarageManager : MonoBehaviour
     private void Start()
     {
         if (mainCamera == null) mainCamera = Camera.main;
+        if (mainCamera != null) defaultFOV = mainCamera.fieldOfView;
 
         if (topButtonsContainer != null) topShownPos = topButtonsContainer.anchoredPosition;
         if (bottomButtonsContainer != null) bottomShownPos = bottomButtonsContainer.anchoredPosition;
@@ -118,6 +130,10 @@ public class GarageManager : MonoBehaviour
 
         if (setInfoPopup != null) setInfoPopup.HideImmediate();
         if (itemInfoPopup != null) itemInfoPopup.HideImmediate();
+
+        if (mechaSelectionSwipeHint != null) mechaSelectionSwipeHint.HideImmediate();
+        if (setCarouselSwipeHint != null) setCarouselSwipeHint.HideImmediate();
+        if (itemCarouselSwipeHint != null) itemCarouselSwipeHint.HideImmediate();
 
         if (uiBodyPart != null) uiBodyPart.SetActive(false);
         if (backButton != null) backButton.SetActive(false);
@@ -237,7 +253,14 @@ public class GarageManager : MonoBehaviour
 
         SlideMainMenuUI(show: false);
         FocusCameraOnCurrentMecha();
+        TransitionFOVTo(defaultFOV);
         SyncStatsPopupTarget();
+
+        if (mechaSelectionSwipeHint != null)
+        {
+            mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch, instant: true);
+            mechaSelectionSwipeHint.Show();
+        }
     }
 
     private void HandleSwipeNextMecha() => SwitchMecha(1);
@@ -263,6 +286,9 @@ public class GarageManager : MonoBehaviour
         currentMechaIndex = nextIndex;
         FocusCameraOnCurrentMecha();
         SyncStatsPopupTarget();
+
+        if (mechaSelectionSwipeHint != null)
+            mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch);
     }
 
     private void HandleMechaFocusClicked()
@@ -272,7 +298,10 @@ public class GarageManager : MonoBehaviour
         currentStep = GarageStep.BodyPartSelection;
 
         if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(false);
+        if (mechaSelectionSwipeHint != null) mechaSelectionSwipeHint.Hide();
         if (uiBodyPart != null) uiBodyPart.SetActive(true);
+
+        TransitionFOVTo(editCameraFOV);
     }
 
     private void ReturnToMainMenu()
@@ -280,6 +309,9 @@ public class GarageManager : MonoBehaviour
         currentStep = GarageStep.MainMenu;
 
         if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(false);
+        if (mechaSelectionSwipeHint != null) mechaSelectionSwipeHint.Hide();
+        if (setCarouselSwipeHint != null) setCarouselSwipeHint.Hide();
+        if (itemCarouselSwipeHint != null) itemCarouselSwipeHint.Hide();
         if (uiBodyPart != null) uiBodyPart.SetActive(false);
         if (backButton != null) backButton.SetActive(false);
         if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
@@ -287,12 +319,14 @@ public class GarageManager : MonoBehaviour
 
         SlideMainMenuUI(show: true);
         MoveCameraTo(mainMenuCameraAnchor);
+        TransitionFOVTo(defaultFOV);
     }
 
     private void FocusCameraOnCurrentMecha()
     {
-        Transform targetAnchor = mechaSlots[currentMechaIndex].cameraAnchor;
-        MoveCameraTo(targetAnchor);
+        if (mechaSlots == null || currentMechaIndex < 0 || currentMechaIndex >= mechaSlots.Length) return;
+
+        MoveCameraTo(mechaSlots[currentMechaIndex].cameraAnchor);
     }
 
     private void SyncStatsPopupTarget()
@@ -322,6 +356,7 @@ public class GarageManager : MonoBehaviour
     private void OpenSetCarousel()
     {
         if (itemInfoPopup != null) itemInfoPopup.Hide();
+        if (itemCarouselSwipeHint != null) itemCarouselSwipeHint.Hide();
         if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
 
         List<SetData> rawOwnedSets = inventory.GetOwnedSetsForPart(currentPartType);
@@ -357,11 +392,20 @@ public class GarageManager : MonoBehaviour
         setCarousel.gameObject.SetActive(true);
         setCarousel.LoadNewPrefabs(setPrefabs, currentAnchor, startIndex);
 
+        if (setCarouselSwipeHint != null)
+        {
+            setCarouselSwipeHint.UpdateArrows(startIndex, currentOwnedSets.Count, loopSetCarousel, instant: true);
+            setCarouselSwipeHint.Show();
+        }
+
         FadeOverlayTo(maxAlpha);
     }
 
     private void HandleSetFocused(int setIndex)
     {
+        if (setCarouselSwipeHint != null)
+            setCarouselSwipeHint.UpdateArrows(setIndex, currentOwnedSets.Count, loopSetCarousel);
+
         if (setInfoPopup == null || CurrentMecha == null) return;
         if (setIndex < 0 || setIndex >= currentOwnedSets.Count) return;
 
@@ -399,16 +443,26 @@ public class GarageManager : MonoBehaviour
         currentStep = GarageStep.ItemSelection;
 
         if (setInfoPopup != null) setInfoPopup.Hide();
+        if (setCarouselSwipeHint != null) setCarouselSwipeHint.Hide();
 
         setCarousel.ClearCarousel();
         setCarousel.gameObject.SetActive(false);
 
         itemCarousel.gameObject.SetActive(true);
         itemCarousel.LoadNewPrefabs(itemPrefabs, currentAnchor, startIndex);
+
+        if (itemCarouselSwipeHint != null)
+        {
+            itemCarouselSwipeHint.UpdateArrows(startIndex, currentFilteredItems.Count, loopItemCarousel, instant: true);
+            itemCarouselSwipeHint.Show();
+        }
     }
 
     private void HandleItemFocused(int itemIndex)
     {
+        if (itemCarouselSwipeHint != null)
+            itemCarouselSwipeHint.UpdateArrows(itemIndex, currentFilteredItems.Count, loopItemCarousel);
+
         if (itemInfoPopup == null || CurrentMecha == null) return;
         if (itemIndex < 0 || itemIndex >= currentFilteredItems.Count) return;
 
@@ -426,6 +480,7 @@ public class GarageManager : MonoBehaviour
         CurrentMecha.EquipPart(currentPartType, selectedData);
 
         if (itemInfoPopup != null) itemInfoPopup.Hide();
+        if (itemCarouselSwipeHint != null) itemCarouselSwipeHint.Hide();
 
         itemCarousel.ClearCarousel();
         itemCarousel.gameObject.SetActive(false);
@@ -447,6 +502,7 @@ public class GarageManager : MonoBehaviour
 
             case GarageStep.SetSelection:
                 if (setInfoPopup != null) setInfoPopup.Hide();
+                if (setCarouselSwipeHint != null) setCarouselSwipeHint.Hide();
                 setCarousel.ClearCarousel();
                 setCarousel.gameObject.SetActive(false);
                 uiBodyPart.SetActive(true);
@@ -459,6 +515,12 @@ public class GarageManager : MonoBehaviour
                 uiBodyPart.SetActive(false);
                 if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
                 currentStep = GarageStep.MechaFocus;
+                TransitionFOVTo(defaultFOV);
+                if (mechaSelectionSwipeHint != null)
+                {
+                    mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch, instant: true);
+                    mechaSelectionSwipeHint.Show();
+                }
                 break;
 
             case GarageStep.MechaFocus:
@@ -494,6 +556,33 @@ public class GarageManager : MonoBehaviour
 
         mainCamera.transform.SetPositionAndRotation(targetAnchor.position, targetAnchor.rotation);
         cameraCoroutine = null;
+    }
+
+    private void TransitionFOVTo(float targetFOV)
+    {
+        if (mainCamera == null) return;
+
+        if (fovCoroutine != null) StopCoroutine(fovCoroutine);
+        fovCoroutine = StartCoroutine(TransitionFOVRoutine(targetFOV));
+    }
+
+    private IEnumerator TransitionFOVRoutine(float targetFOV)
+    {
+        float startFOV = mainCamera.fieldOfView;
+        float elapsed = 0f;
+
+        while (elapsed < fovTransitionDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = fovTransitionDuration > 0f ? Mathf.Clamp01(elapsed / fovTransitionDuration) : 1f;
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            mainCamera.fieldOfView = Mathf.Lerp(startFOV, targetFOV, easedT);
+            yield return null;
+        }
+
+        mainCamera.fieldOfView = targetFOV;
+        fovCoroutine = null;
     }
 
     private void SlideMainMenuUI(bool show)
