@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a847ed7d5a6104e9c9514d1015b3a8, type: 3}
   m_Name: NMI_Zorb
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  <Hp>k__BackingField: 300
+  <Hp>k__BackingField: 150
   <Attack>k__BackingField: 60
   <Def>k__BackingField: 55
   <Speed>k__BackingField: 15

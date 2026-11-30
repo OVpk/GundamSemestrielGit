@@ -17,6 +17,6 @@ MonoBehaviour:
   cooldown: 30
   target: 1
   affectedStat: 2
-  boostMode: 1
-  boostValue: 50
+  boostMode: 0
+  boostValue: 25
   duration: 10

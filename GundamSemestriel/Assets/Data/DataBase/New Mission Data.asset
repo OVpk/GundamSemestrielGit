@@ -15,7 +15,6 @@ MonoBehaviour:
   missionName: Mission BETA
   waves:
   - enemies:
-    - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}
     - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
     - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
   - enemies:
@@ -25,4 +24,4 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}
     - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
-    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+    - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}

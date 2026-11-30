@@ -15,11 +15,11 @@ MonoBehaviour:
   skillName: Urgent Repair
   description: 
   cooldown: 30
-  instantHealTarget: 0
+  instantHealTarget: 1
   instantHealMode: 1
-  instantHealValue: 50
-  overTimeHealTarget: 1
+  instantHealValue: 15
+  overTimeHealTarget: 0
   overTimeHealMode: 1
-  overTimeHealValue: 3
-  tickInterval: 1
-  duration: 5
+  overTimeHealValue: 0
+  tickInterval: 0
+  duration: 0
