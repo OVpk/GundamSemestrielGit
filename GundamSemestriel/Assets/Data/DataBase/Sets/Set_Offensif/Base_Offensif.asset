@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Base_Offensif
   m_EditorClassIdentifier: Assembly-CSharp::MechaBaseData
   <Hp>k__BackingField: 200
-  <Attack>k__BackingField: 40
-  <Def>k__BackingField: 25
-  <Speed>k__BackingField: 60
-  <CritRate>k__BackingField: 20
-  <CritDamage>k__BackingField: 200
+  <Attack>k__BackingField: 80
+  <Def>k__BackingField: 40
+  <Speed>k__BackingField: 20
+  <CritRate>k__BackingField: 15
+  <CritDamage>k__BackingField: 160
   <Set>k__BackingField: {fileID: 11400000, guid: c25a41b1c42157d4db988f1d9bb1a105, type: 2}

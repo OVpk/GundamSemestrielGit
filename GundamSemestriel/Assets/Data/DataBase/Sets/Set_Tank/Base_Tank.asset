@@ -13,10 +13,9 @@ MonoBehaviour:
   m_Name: Base_Tank
   m_EditorClassIdentifier: Assembly-CSharp::MechaBaseData
   <Hp>k__BackingField: 300
-  <Attack>k__BackingField: 10
-  <Def>k__BackingField: 40
-  <Speed>k__BackingField: 20
+  <Attack>k__BackingField: 60
+  <Def>k__BackingField: 65
+  <Speed>k__BackingField: 13
   <CritRate>k__BackingField: 8
   <CritDamage>k__BackingField: 130
-  prefab: {fileID: 8093008015167711571, guid: 59c31cd7ac49f3f46a99aa0c5038fdbd, type: 3}
   <Set>k__BackingField: {fileID: 11400000, guid: 0aa8ee2476ebe4b4f98728d5ced38513, type: 2}
