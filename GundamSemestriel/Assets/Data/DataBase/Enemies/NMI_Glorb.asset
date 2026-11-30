@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a847ed7d5a6104e9c9514d1015b3a8, type: 3}
   m_Name: NMI_Glorb
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  <Hp>k__BackingField: 500
-  <Attack>k__BackingField: 20
-  <Def>k__BackingField: 15
-  <Speed>k__BackingField: 50
+  <Hp>k__BackingField: 400
+  <Attack>k__BackingField: 50
+  <Def>k__BackingField: 70
+  <Speed>k__BackingField: 30
   <CritRate>k__BackingField: 5
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 3789604395636574940, guid: e7af1be1261edd94bac1c5ac7e29589c, type: 3}
