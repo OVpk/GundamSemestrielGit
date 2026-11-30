@@ -21,7 +21,10 @@ public class GarageManager : MonoBehaviour
     {
         public MechaTestProto mecha;
         public Transform cameraAnchor;
+        public Transform customizationAnchor;
     }
+
+    private static readonly int[] MechaCarouselOrder = { 1, 0, 2 };
 
     [Header("Données & Inventaire")]
     public MechaInventory inventory;
@@ -83,12 +86,16 @@ public class GarageManager : MonoBehaviour
     private List<SetData> currentOwnedSets = new List<SetData>();
     private List<ScriptableObject> currentFilteredItems = new List<ScriptableObject>();
 
+    private Vector3[] initialMechaPositions;
+    private Quaternion[] initialMechaRotations;
+
     private float maxAlpha;
     private float defaultFOV;
     private Coroutine fadeCoroutine;
     private Coroutine cameraCoroutine;
     private Coroutine fovCoroutine;
     private Coroutine menuUICoroutine;
+    private Coroutine mechasMoveCoroutine;
 
     private Vector2 topShownPos;
     private Vector2 bottomShownPos;
@@ -98,6 +105,28 @@ public class GarageManager : MonoBehaviour
             ? mechaSlots[currentMechaIndex].mecha
             : null;
 
+    private int GetMechaIndexFromCarouselPosition(int carouselPos)
+    {
+        if (mechaSlots != null && mechaSlots.Length == MechaCarouselOrder.Length
+            && carouselPos >= 0 && carouselPos < MechaCarouselOrder.Length)
+        {
+            return MechaCarouselOrder[carouselPos];
+        }
+
+        return carouselPos;
+    }
+
+    private int GetCarouselPositionFromMechaIndex(int mechaIndex)
+    {
+        if (mechaSlots != null && mechaSlots.Length == MechaCarouselOrder.Length)
+        {
+            int pos = Array.IndexOf(MechaCarouselOrder, mechaIndex);
+            if (pos >= 0) return pos;
+        }
+
+        return mechaIndex;
+    }
+
     private void Start()
     {
         if (mainCamera == null) mainCamera = Camera.main;
@@ -105,6 +134,8 @@ public class GarageManager : MonoBehaviour
 
         if (topButtonsContainer != null) topShownPos = topButtonsContainer.anchoredPosition;
         if (bottomButtonsContainer != null) bottomShownPos = bottomButtonsContainer.anchoredPosition;
+
+        CacheInitialMechaTransforms();
 
         if (mechaFocusInputZone != null)
         {
@@ -157,6 +188,23 @@ public class GarageManager : MonoBehaviour
         }
 
         currentStep = GarageStep.MainMenu;
+    }
+
+    private void CacheInitialMechaTransforms()
+    {
+        if (mechaSlots == null) return;
+
+        initialMechaPositions = new Vector3[mechaSlots.Length];
+        initialMechaRotations = new Quaternion[mechaSlots.Length];
+
+        for (int i = 0; i < mechaSlots.Length; i++)
+        {
+            if (mechaSlots[i]?.mecha != null)
+            {
+                initialMechaPositions[i] = mechaSlots[i].mecha.transform.position;
+                initialMechaRotations[i] = mechaSlots[i].mecha.transform.rotation;
+            }
+        }
     }
 
     private void OnDestroy()
@@ -252,13 +300,15 @@ public class GarageManager : MonoBehaviour
         if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
 
         SlideMainMenuUI(show: false);
+        MoveMechasToCustomization(toCustomization: true);
         FocusCameraOnCurrentMecha();
         TransitionFOVTo(defaultFOV);
         SyncStatsPopupTarget();
 
         if (mechaSelectionSwipeHint != null)
         {
-            mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch, instant: true);
+            int carouselPos = GetCarouselPositionFromMechaIndex(currentMechaIndex);
+            mechaSelectionSwipeHint.UpdateArrows(carouselPos, mechaSlots.Length, loopMechaSwitch, instant: true);
             mechaSelectionSwipeHint.Show();
         }
     }
@@ -271,24 +321,25 @@ public class GarageManager : MonoBehaviour
         if (currentStep != GarageStep.MechaFocus) return;
         if (mechaSlots == null || mechaSlots.Length <= 1) return;
 
-        int nextIndex = currentMechaIndex + direction;
+        int currentCarouselPos = GetCarouselPositionFromMechaIndex(currentMechaIndex);
+        int nextCarouselPos = currentCarouselPos + direction;
 
         if (loopMechaSwitch)
         {
-            nextIndex = (nextIndex + mechaSlots.Length) % mechaSlots.Length;
+            nextCarouselPos = (nextCarouselPos + mechaSlots.Length) % mechaSlots.Length;
         }
         else
         {
-            nextIndex = Mathf.Clamp(nextIndex, 0, mechaSlots.Length - 1);
-            if (nextIndex == currentMechaIndex) return;
+            nextCarouselPos = Mathf.Clamp(nextCarouselPos, 0, mechaSlots.Length - 1);
+            if (nextCarouselPos == currentCarouselPos) return;
         }
 
-        currentMechaIndex = nextIndex;
+        currentMechaIndex = GetMechaIndexFromCarouselPosition(nextCarouselPos);
         FocusCameraOnCurrentMecha();
         SyncStatsPopupTarget();
 
         if (mechaSelectionSwipeHint != null)
-            mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch);
+            mechaSelectionSwipeHint.UpdateArrows(nextCarouselPos, mechaSlots.Length, loopMechaSwitch);
     }
 
     private void HandleMechaFocusClicked()
@@ -318,8 +369,79 @@ public class GarageManager : MonoBehaviour
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
 
         SlideMainMenuUI(show: true);
+        MoveMechasToCustomization(toCustomization: false);
         MoveCameraTo(mainMenuCameraAnchor);
         TransitionFOVTo(defaultFOV);
+    }
+
+    private void MoveMechasToCustomization(bool toCustomization)
+    {
+        if (mechaSlots == null || mechaSlots.Length == 0) return;
+
+        if (mechasMoveCoroutine != null) StopCoroutine(mechasMoveCoroutine);
+        mechasMoveCoroutine = StartCoroutine(MoveMechasRoutine(toCustomization));
+    }
+
+    private IEnumerator MoveMechasRoutine(bool toCustomization)
+    {
+        int count = mechaSlots.Length;
+        Vector3[] startPositions = new Vector3[count];
+        Quaternion[] startRotations = new Quaternion[count];
+        Vector3[] targetPositions = new Vector3[count];
+        Quaternion[] targetRotations = new Quaternion[count];
+
+        for (int i = 0; i < count; i++)
+        {
+            MechaSlot slot = mechaSlots[i];
+            if (slot?.mecha == null) continue;
+
+            startPositions[i] = slot.mecha.transform.position;
+            startRotations[i] = slot.mecha.transform.rotation;
+
+            if (toCustomization)
+            {
+                Transform target = slot.customizationAnchor;
+                targetPositions[i] = target != null ? target.position : initialMechaPositions[i];
+                targetRotations[i] = target != null ? target.rotation : initialMechaRotations[i];
+            }
+            else
+            {
+                targetPositions[i] = initialMechaPositions[i];
+                targetRotations[i] = initialMechaRotations[i];
+            }
+        }
+
+        float elapsed = 0f;
+        while (elapsed < cameraMoveDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = cameraMoveDuration > 0f ? Mathf.Clamp01(elapsed / cameraMoveDuration) : 1f;
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            for (int i = 0; i < count; i++)
+            {
+                if (mechaSlots[i]?.mecha == null) continue;
+
+                mechaSlots[i].mecha.transform.SetPositionAndRotation(
+                    Vector3.Lerp(startPositions[i], targetPositions[i], easedT),
+                    Quaternion.Slerp(startRotations[i], targetRotations[i], easedT)
+                );
+            }
+
+            yield return null;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            if (mechaSlots[i]?.mecha == null) continue;
+
+            mechaSlots[i].mecha.transform.SetPositionAndRotation(
+                targetPositions[i],
+                targetRotations[i]
+            );
+        }
+
+        mechasMoveCoroutine = null;
     }
 
     private void FocusCameraOnCurrentMecha()
@@ -518,7 +640,8 @@ public class GarageManager : MonoBehaviour
                 TransitionFOVTo(defaultFOV);
                 if (mechaSelectionSwipeHint != null)
                 {
-                    mechaSelectionSwipeHint.UpdateArrows(currentMechaIndex, mechaSlots.Length, loopMechaSwitch, instant: true);
+                    int carouselPos = GetCarouselPositionFromMechaIndex(currentMechaIndex);
+                    mechaSelectionSwipeHint.UpdateArrows(carouselPos, mechaSlots.Length, loopMechaSwitch, instant: true);
                     mechaSelectionSwipeHint.Show();
                 }
                 break;
