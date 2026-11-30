@@ -1275,13 +1275,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MechaTestProto
   visualAssembler: {fileID: 0}
-  baseData: {fileID: 11400000, guid: 9814afdbf1c52ed4887e154c52d0797d, type: 2}
-  headModule: {fileID: 11400000, guid: f58ed281f263ed34c90bb1660332d774, type: 2}
-  leftArmModule: {fileID: 11400000, guid: ba350187bf7fd3949a230407f89ad766, type: 2}
-  rightArmModule: {fileID: 11400000, guid: 51cce564a10311a459e9cd78e461c78a, type: 2}
-  leftLegModule: {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
-  rightLegModule: {fileID: 11400000, guid: 111cead5dc3ccbc4ab6c13eda563ac2a, type: 2}
-  equippedSkill: {fileID: 11400000, guid: ec86fb0471ed2cb4091c23120d0859cc, type: 2}
+  baseData: {fileID: 11400000, guid: d991ccaa3cf49bc44b3d831fdbe525dd, type: 2}
+  headModule: {fileID: 11400000, guid: e3a0cfdbe4bd91e4cac35480a7b17b31, type: 2}
+  leftArmModule: {fileID: 11400000, guid: 78af26d741832404bbdb058338843194, type: 2}
+  rightArmModule: {fileID: 11400000, guid: fe0fb2f5e99d447419edc698aa4932c6, type: 2}
+  leftLegModule: {fileID: 11400000, guid: d6e309c93ef594d4f863c0d6c7b53a3a, type: 2}
+  rightLegModule: {fileID: 11400000, guid: 88e90c21dff32ac488bdde6e59248967, type: 2}
+  equippedSkill: {fileID: 11400000, guid: 759ebccd3a46a9c41aadbe4b123e8826, type: 2}
 --- !u!1 &273830659
 GameObject:
   m_ObjectHideFlags: 0
@@ -2850,7 +2850,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 246, y: -140}
+  m_AnchoredPosition: {x: 201, y: -330}
   m_SizeDelta: {x: 269, y: 443}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &599949230
@@ -3831,7 +3831,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -233, y: -140}
+  m_AnchoredPosition: {x: -166, y: -330}
   m_SizeDelta: {x: 283, y: 455}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &856456121
@@ -5098,13 +5098,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MechaTestProto
   visualAssembler: {fileID: 0}
-  baseData: {fileID: 11400000, guid: 9814afdbf1c52ed4887e154c52d0797d, type: 2}
-  headModule: {fileID: 11400000, guid: f58ed281f263ed34c90bb1660332d774, type: 2}
+  baseData: {fileID: 11400000, guid: c986863ac25186e468e10b07e4e4bb93, type: 2}
+  headModule: {fileID: 11400000, guid: 6d2c9ada170df344d8fe7012daa82c26, type: 2}
   leftArmModule: {fileID: 11400000, guid: ba350187bf7fd3949a230407f89ad766, type: 2}
   rightArmModule: {fileID: 11400000, guid: 51cce564a10311a459e9cd78e461c78a, type: 2}
-  leftLegModule: {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
+  leftLegModule: {fileID: 11400000, guid: 397bdfbf2339e8d4aa54f1cacc3b4b3b, type: 2}
   rightLegModule: {fileID: 11400000, guid: 111cead5dc3ccbc4ab6c13eda563ac2a, type: 2}
-  equippedSkill: {fileID: 11400000, guid: 759ebccd3a46a9c41aadbe4b123e8826, type: 2}
+  equippedSkill: {fileID: 11400000, guid: a9c1194ebef32b14b818e7ec6de3360c, type: 2}
 --- !u!1 &1231763133
 GameObject:
   m_ObjectHideFlags: 0
@@ -6012,7 +6012,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -414, y: 411}
+  m_AnchoredPosition: {x: -313, y: 299}
   m_SizeDelta: {x: 217, y: 437}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1545238023
@@ -6878,8 +6878,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -5.001, y: 402}
-  m_SizeDelta: {x: 601, y: 753.3225}
+  m_AnchoredPosition: {x: 10, y: 271.04}
+  m_SizeDelta: {x: 203, y: 491.39}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1700946339
 MonoBehaviour:
@@ -7022,11 +7022,11 @@ MonoBehaviour:
   visualAssembler: {fileID: 0}
   baseData: {fileID: 11400000, guid: 9814afdbf1c52ed4887e154c52d0797d, type: 2}
   headModule: {fileID: 11400000, guid: f58ed281f263ed34c90bb1660332d774, type: 2}
-  leftArmModule: {fileID: 11400000, guid: ba350187bf7fd3949a230407f89ad766, type: 2}
-  rightArmModule: {fileID: 11400000, guid: 51cce564a10311a459e9cd78e461c78a, type: 2}
-  leftLegModule: {fileID: 11400000, guid: f0443080a433c7f4788f76c2c2b8053c, type: 2}
-  rightLegModule: {fileID: 11400000, guid: 111cead5dc3ccbc4ab6c13eda563ac2a, type: 2}
-  equippedSkill: {fileID: 11400000, guid: a9c1194ebef32b14b818e7ec6de3360c, type: 2}
+  leftArmModule: {fileID: 11400000, guid: c453d4dc0de84bd4fb220e5eeabdfdd0, type: 2}
+  rightArmModule: {fileID: 11400000, guid: 872cf7e11409fca4db7f0805c7b875aa, type: 2}
+  leftLegModule: {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
+  rightLegModule: {fileID: 11400000, guid: ea789ee556e0bbc40a960c5303320076, type: 2}
+  equippedSkill: {fileID: 11400000, guid: ec86fb0471ed2cb4091c23120d0859cc, type: 2}
 --- !u!1 &1735885835
 GameObject:
   m_ObjectHideFlags: 0
@@ -7174,7 +7174,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 857}
+  m_AnchoredPosition: {x: 11, y: 693}
   m_SizeDelta: {x: 172.0522, y: 212.5352}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1783077208
@@ -8413,7 +8413,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 409, y: 424}
+  m_AnchoredPosition: {x: 320, y: 301}
   m_SizeDelta: {x: 227, y: 448}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2067026813

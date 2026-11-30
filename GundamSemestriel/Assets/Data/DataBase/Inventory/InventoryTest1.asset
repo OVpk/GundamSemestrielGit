@@ -15,26 +15,37 @@ MonoBehaviour:
   torses:
   - {fileID: 11400000, guid: c986863ac25186e468e10b07e4e4bb93, type: 2}
   - {fileID: 11400000, guid: 9814afdbf1c52ed4887e154c52d0797d, type: 2}
+  - {fileID: 11400000, guid: d991ccaa3cf49bc44b3d831fdbe525dd, type: 2}
   tetes:
   - {fileID: 11400000, guid: 6d2c9ada170df344d8fe7012daa82c26, type: 2}
   - {fileID: 11400000, guid: 84987a9a9ff55ad4a9ffe92620335c75, type: 2}
   - {fileID: 11400000, guid: f58ed281f263ed34c90bb1660332d774, type: 2}
   - {fileID: 11400000, guid: 2d137da7579d8c4468c94d1e89d87f3e, type: 2}
+  - {fileID: 11400000, guid: e3a0cfdbe4bd91e4cac35480a7b17b31, type: 2}
+  - {fileID: 11400000, guid: 199fdaafa96f08d46a73512ac6c6291d, type: 2}
   brasGauches:
   - {fileID: 11400000, guid: ba350187bf7fd3949a230407f89ad766, type: 2}
   - {fileID: 11400000, guid: 2bbf5607bb7895c49b0c1cacb54cbfb4, type: 2}
   - {fileID: 11400000, guid: c453d4dc0de84bd4fb220e5eeabdfdd0, type: 2}
   - {fileID: 11400000, guid: 608be74339592084fa4e2fd23fe7cd56, type: 2}
+  - {fileID: 11400000, guid: 78af26d741832404bbdb058338843194, type: 2}
+  - {fileID: 11400000, guid: b6ee1babab465554bbc030b21666a00e, type: 2}
   brasDroits:
   - {fileID: 11400000, guid: 51cce564a10311a459e9cd78e461c78a, type: 2}
   - {fileID: 11400000, guid: f3884859aa573dc4e9c7be1ccde98844, type: 2}
   - {fileID: 11400000, guid: 872cf7e11409fca4db7f0805c7b875aa, type: 2}
   - {fileID: 11400000, guid: dfc5420b6a2044a4e95720be80f8ff27, type: 2}
+  - {fileID: 11400000, guid: fe0fb2f5e99d447419edc698aa4932c6, type: 2}
+  - {fileID: 11400000, guid: 43804b6acd845fd4a8431b7753ad8bd5, type: 2}
+  - {fileID: 11400000, guid: 88e90c21dff32ac488bdde6e59248967, type: 2}
+  - {fileID: 11400000, guid: f474351b22c63fb498f398c366242940, type: 2}
   jambesGauches:
   - {fileID: 11400000, guid: 397bdfbf2339e8d4aa54f1cacc3b4b3b, type: 2}
   - {fileID: 11400000, guid: f0443080a433c7f4788f76c2c2b8053c, type: 2}
   - {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
   - {fileID: 11400000, guid: 810a3cb2d0b2bc140b89fd1d9a3ed831, type: 2}
+  - {fileID: 11400000, guid: d6e309c93ef594d4f863c0d6c7b53a3a, type: 2}
+  - {fileID: 11400000, guid: 6ee25a6fed28e0b428d1e797c08fa04f, type: 2}
   jambesDroites:
   - {fileID: 11400000, guid: 111cead5dc3ccbc4ab6c13eda563ac2a, type: 2}
   - {fileID: 11400000, guid: 94e31f7dc637efe47a650ead6602b462, type: 2}
