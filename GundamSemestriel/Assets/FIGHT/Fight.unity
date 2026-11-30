@@ -2502,6 +2502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98fbf354ef845f7468ed1555ba568b16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FightManager
+  singleMecha: 1
   playerMechas:
   - {fileID: 75724854}
   - {fileID: 2076796968}

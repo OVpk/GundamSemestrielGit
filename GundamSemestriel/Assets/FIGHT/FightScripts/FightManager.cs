@@ -13,6 +13,9 @@ public class FightManager : MonoBehaviour
     public static event Action<int> OnWaveChanged;
     public event Action<FightEntity, SkillData> OnSkillTriggered;
 
+    [Header("Mode Solo")]
+    public bool singleMecha = false;
+
     [Header("Équipe Joueur")]
     [SerializeField] private MechaTestProto[] playerMechas = new MechaTestProto[3];
     public bool manualMode = false;
@@ -41,6 +44,8 @@ public class FightManager : MonoBehaviour
     public FightEntity[] EnemyTeam { get; private set; } = new FightEntity[3];
     public bool IsBattleActive => isBattleActive;
     public int CurrentWaveNumber => currentWaveIndex + 1;
+    public int ActivePlayerMechaCount =>
+        playerMechas == null ? 0 : (singleMecha ? Mathf.Min(1, playerMechas.Length) : playerMechas.Length);
     
     public int CombatSpeedMultiplier => Mathf.Max(1, combatSpeedMultiplier);
 
@@ -67,10 +72,13 @@ public class FightManager : MonoBehaviour
     public void InitFight()
     {
         SetCombatSpeed(1);
-        waveFadeImage.gameObject.SetActive(true);
+        if (waveFadeImage != null)
+            waveFadeImage.gameObject.SetActive(true);
         SetFadeAlpha(0f);
         if (waveFadeImage != null)
             waveFadeImage.gameObject.SetActive(false);
+
+        ApplySingleMechaState();
 
         if (!manualMode && GlobalRuntimeDatas.Instance != null)
             LoadPlayerDatas();
@@ -86,12 +94,29 @@ public class FightManager : MonoBehaviour
         OnFMReady?.Invoke(); //ETHAN
     }
 
+    private void ApplySingleMechaState()
+    {
+        if (!singleMecha || playerMechas == null) return;
+
+        for (int i = 1; i < playerMechas.Length; i++)
+        {
+            if (playerMechas[i] != null)
+            {
+                playerMechas[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
     private void LoadPlayerDatas()
     {
-        for (int i = 0; i < 3; i++)
+        if (playerMechas == null || GlobalRuntimeDatas.Instance?.mechas == null) return;
+
+        int count = Mathf.Min(ActivePlayerMechaCount, GlobalRuntimeDatas.Instance.mechas.Length);
+        for (int i = 0; i < count; i++)
         {
             MechaTestProto currentMecha = playerMechas[i];
             MechaTestProto mechaToLoad = GlobalRuntimeDatas.Instance.mechas[i];
+            if (currentMecha == null || mechaToLoad == null) continue;
 
             currentMecha.EquipPart(MechaPartType.Torse, mechaToLoad.GetEquippedPart(MechaPartType.Torse));
             currentMecha.EquipPart(MechaPartType.Tete, mechaToLoad.GetEquippedPart(MechaPartType.Tete));
@@ -105,13 +130,20 @@ public class FightManager : MonoBehaviour
 
     private void InitPlayerTeam()
     {
-        for (int i = 0; i < playerMechas.Length; i++)
-        {
-            if (playerMechas[i]?.BaseData != null)
-            {
-                if (PlayerTeam[i] != null)
-                    PlayerTeam[i].OnDeath -= HandlePlayerDeath;
+        if (playerMechas == null) return;
 
+        int activeCount = Mathf.Min(ActivePlayerMechaCount, PlayerTeam.Length);
+
+        for (int i = 0; i < PlayerTeam.Length; i++)
+        {
+            if (PlayerTeam[i] != null)
+            {
+                PlayerTeam[i].OnDeath -= HandlePlayerDeath;
+                PlayerTeam[i] = null;
+            }
+
+            if (i < activeCount && playerMechas[i]?.BaseData != null)
+            {
                 var runtimeData = new EntityRuntimeData(playerMechas[i].BaseData, playerMechas[i].Modules);
                 PlayerTeam[i] = new FightEntity(runtimeData, playerMechas[i].name, playerMechas[i].EquippedSkill);
                 PlayerTeam[i].OnDeath += HandlePlayerDeath;
@@ -187,7 +219,10 @@ public class FightManager : MonoBehaviour
     //ETHAN
     public FightEntity GetPlayerEntity(MechaTestProto mecha)
     {
-        for (int i = 0; i < playerMechas.Length; i++)
+        if (mecha == null || playerMechas == null) return null;
+
+        int count = Mathf.Min(ActivePlayerMechaCount, PlayerTeam.Length);
+        for (int i = 0; i < count; i++)
         {
             if (playerMechas[i] == mecha)
                 return PlayerTeam[i];
