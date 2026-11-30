@@ -49,6 +49,7 @@ public class GarageManager : MonoBehaviour
     public MechaFocusInputZone mechaFocusInputZone;
     public GameObject uiBodyPart;
     public GameObject backButton;
+    public RectTransform infoButtonContainer;
 
     [Header("Carousels")]
     public SwipeCarousel setCarousel;
@@ -95,10 +96,13 @@ public class GarageManager : MonoBehaviour
     private Coroutine cameraCoroutine;
     private Coroutine fovCoroutine;
     private Coroutine menuUICoroutine;
+    private Coroutine infoButtonCoroutine;
     private Coroutine mechasMoveCoroutine;
 
     private Vector2 topShownPos;
     private Vector2 bottomShownPos;
+    private Vector2 infoButtonShownPos;
+    private bool isInfoButtonVisible;
 
     private MechaTestProto CurrentMecha =>
         (mechaSlots != null && currentMechaIndex >= 0 && currentMechaIndex < mechaSlots.Length)
@@ -134,6 +138,11 @@ public class GarageManager : MonoBehaviour
 
         if (topButtonsContainer != null) topShownPos = topButtonsContainer.anchoredPosition;
         if (bottomButtonsContainer != null) bottomShownPos = bottomButtonsContainer.anchoredPosition;
+        if (infoButtonContainer != null)
+        {
+            infoButtonShownPos = infoButtonContainer.anchoredPosition;
+            HideInfoButtonImmediate();
+        }
 
         CacheInitialMechaTransforms();
 
@@ -300,6 +309,7 @@ public class GarageManager : MonoBehaviour
         if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
 
         SlideMainMenuUI(show: false);
+        UpdateInfoButtonVisibility();
         MoveMechasToCustomization(toCustomization: true);
         FocusCameraOnCurrentMecha();
         TransitionFOVTo(defaultFOV);
@@ -352,6 +362,7 @@ public class GarageManager : MonoBehaviour
         if (mechaSelectionSwipeHint != null) mechaSelectionSwipeHint.Hide();
         if (uiBodyPart != null) uiBodyPart.SetActive(true);
 
+        UpdateInfoButtonVisibility();
         TransitionFOVTo(editCameraFOV);
     }
 
@@ -369,6 +380,7 @@ public class GarageManager : MonoBehaviour
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
 
         SlideMainMenuUI(show: true);
+        UpdateInfoButtonVisibility();
         MoveMechasToCustomization(toCustomization: false);
         MoveCameraTo(mainMenuCameraAnchor);
         TransitionFOVTo(defaultFOV);
@@ -506,6 +518,7 @@ public class GarageManager : MonoBehaviour
         }
 
         currentStep = GarageStep.SetSelection;
+        UpdateInfoButtonVisibility();
 
         uiBodyPart.SetActive(false);
         itemCarousel.ClearCarousel();
@@ -563,6 +576,7 @@ public class GarageManager : MonoBehaviour
         }
 
         currentStep = GarageStep.ItemSelection;
+        UpdateInfoButtonVisibility();
 
         if (setInfoPopup != null) setInfoPopup.Hide();
         if (setCarouselSwipeHint != null) setCarouselSwipeHint.Hide();
@@ -592,7 +606,7 @@ public class GarageManager : MonoBehaviour
         EntityRuntimeData currentStats = CurrentMecha.GetCalculatedStats();
         EntityRuntimeData simulatedStats = CurrentMecha.GetSimulatedStats(currentPartType, focusedItem);
 
-        itemInfoPopup.ShowOrRefresh(currentStats, simulatedStats, focusedItem);
+        itemInfoPopup.ShowOrRefresh(currentStats, simulatedStats, focusedItem, currentPartType);
     }
 
     private void HandleItemClicked(int itemIndex)
@@ -609,6 +623,7 @@ public class GarageManager : MonoBehaviour
         uiBodyPart.SetActive(true);
 
         currentStep = GarageStep.BodyPartSelection;
+        UpdateInfoButtonVisibility();
         FadeOverlayTo(0f);
 
         CurrentMecha.DisplayCalculatedStats();
@@ -629,6 +644,7 @@ public class GarageManager : MonoBehaviour
                 setCarousel.gameObject.SetActive(false);
                 uiBodyPart.SetActive(true);
                 currentStep = GarageStep.BodyPartSelection;
+                UpdateInfoButtonVisibility();
                 FadeOverlayTo(0f);
                 break;
 
@@ -637,6 +653,7 @@ public class GarageManager : MonoBehaviour
                 uiBodyPart.SetActive(false);
                 if (mechaFocusInputZone != null) mechaFocusInputZone.gameObject.SetActive(true);
                 currentStep = GarageStep.MechaFocus;
+                UpdateInfoButtonVisibility();
                 TransitionFOVTo(defaultFOV);
                 if (mechaSelectionSwipeHint != null)
                 {
@@ -650,6 +667,72 @@ public class GarageManager : MonoBehaviour
                 ReturnToMainMenu();
                 break;
         }
+    }
+
+    private bool ShouldShowInfoButton() => currentStep == GarageStep.BodyPartSelection;
+
+    private void UpdateInfoButtonVisibility()
+    {
+        SlideInfoButton(ShouldShowInfoButton());
+    }
+
+    private Vector2 GetInfoButtonHiddenPos()
+    {
+        float offset = infoButtonContainer != null ? infoButtonContainer.rect.height + uiSlideMargin : 0f;
+        return infoButtonShownPos + Vector2.down * offset;
+    }
+
+    private void HideInfoButtonImmediate()
+    {
+        if (infoButtonContainer == null) return;
+
+        if (infoButtonCoroutine != null)
+        {
+            StopCoroutine(infoButtonCoroutine);
+            infoButtonCoroutine = null;
+        }
+
+        isInfoButtonVisible = false;
+        infoButtonContainer.anchoredPosition = GetInfoButtonHiddenPos();
+        infoButtonContainer.gameObject.SetActive(false);
+    }
+
+    private void SlideInfoButton(bool show)
+    {
+        if (infoButtonContainer == null || isInfoButtonVisible == show) return;
+
+        isInfoButtonVisible = show;
+
+        if (infoButtonCoroutine != null) StopCoroutine(infoButtonCoroutine);
+        infoButtonCoroutine = StartCoroutine(SlideInfoButtonRoutine(show));
+    }
+
+    private IEnumerator SlideInfoButtonRoutine(bool show)
+    {
+        if (show && !infoButtonContainer.gameObject.activeSelf)
+        {
+            infoButtonContainer.gameObject.SetActive(true);
+            infoButtonContainer.anchoredPosition = GetInfoButtonHiddenPos();
+        }
+
+        Vector2 startPos = infoButtonContainer.anchoredPosition;
+        Vector2 targetPos = show ? infoButtonShownPos : GetInfoButtonHiddenPos();
+
+        float elapsed = 0f;
+        while (elapsed < uiSlideDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = uiSlideDuration > 0f ? Mathf.Clamp01(elapsed / uiSlideDuration) : 1f;
+            float easedT = 1f - Mathf.Pow(1f - t, 3f);
+
+            infoButtonContainer.anchoredPosition = Vector2.Lerp(startPos, targetPos, easedT);
+            yield return null;
+        }
+
+        infoButtonContainer.anchoredPosition = targetPos;
+        if (!show) infoButtonContainer.gameObject.SetActive(false);
+
+        infoButtonCoroutine = null;
     }
 
     private void MoveCameraTo(Transform targetAnchor)

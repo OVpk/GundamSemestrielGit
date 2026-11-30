@@ -2,10 +2,18 @@ using System.Collections;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class ItemInfoPopupUI : MonoBehaviour
 {
+    [Header("Icône de pièce")]
+    [SerializeField] private Image partIconImage;
+    [SerializeField] private Sprite torsoSprite;
+    [SerializeField] private Sprite headSprite;
+    [SerializeField] private Sprite armSprite;
+    [SerializeField] private Sprite legSprite;
+
     [Header("Textes")]
     [SerializeField] private TMP_Text mechaStatsText;
     [SerializeField] private TMP_Text itemStatsText;
@@ -51,10 +59,10 @@ public class ItemInfoPopupUI : MonoBehaviour
         isInitialized = true;
     }
 
-    public void ShowOrRefresh(EntityRuntimeData currentStats, EntityRuntimeData simulatedStats, ScriptableObject focusedItem)
+    public void ShowOrRefresh(EntityRuntimeData currentStats, EntityRuntimeData simulatedStats, ScriptableObject focusedItem, MechaPartType? partType = null)
     {
         EnsureInitialized();
-        UpdateContent(currentStats, simulatedStats, focusedItem);
+        UpdateContent(currentStats, simulatedStats, focusedItem, partType);
 
         if (!IsOpen)
         {
@@ -66,9 +74,11 @@ public class ItemInfoPopupUI : MonoBehaviour
         }
     }
 
-    public void UpdateContent(EntityRuntimeData currentStats, EntityRuntimeData simulatedStats, ScriptableObject focusedItem)
+    public void UpdateContent(EntityRuntimeData currentStats, EntityRuntimeData simulatedStats, ScriptableObject focusedItem, MechaPartType? partType = null)
     {
         EnsureInitialized();
+
+        UpdatePartIcon(partType, focusedItem);
 
         if (mechaStatsText != null)
         {
@@ -89,6 +99,49 @@ public class ItemInfoPopupUI : MonoBehaviour
         if (statsDiffText != null)
         {
             statsDiffText.text = BuildDiffText(currentStats, simulatedStats);
+        }
+    }
+
+    private void UpdatePartIcon(MechaPartType? partType, ScriptableObject focusedItem)
+    {
+        if (partIconImage == null) return;
+
+        MechaPartType resolvedType;
+        if (partType.HasValue)
+        {
+            resolvedType = partType.Value;
+        }
+        else if (focusedItem is MechaBaseData)
+        {
+            resolvedType = MechaPartType.Torse;
+        }
+        else
+        {
+            partIconImage.enabled = false;
+            return;
+        }
+
+        Sprite targetSprite = GetSpriteForPart(resolvedType);
+        partIconImage.sprite = targetSprite;
+        partIconImage.enabled = targetSprite != null;
+    }
+
+    private Sprite GetSpriteForPart(MechaPartType partType)
+    {
+        switch (partType)
+        {
+            case MechaPartType.Torse:
+                return torsoSprite;
+            case MechaPartType.Tete:
+                return headSprite;
+            case MechaPartType.BrasGauche:
+            case MechaPartType.BrasDroit:
+                return armSprite;
+            case MechaPartType.JambeGauche:
+            case MechaPartType.JambeDroite:
+                return legSprite;
+            default:
+                return null;
         }
     }
 
@@ -122,23 +175,23 @@ public class ItemInfoPopupUI : MonoBehaviour
             }
 
             return
-                $"HP : {FormatModuleValue(hp)}\n" +
-                $"Attack : {FormatModuleValue(attack)}\n" +
-                $"Def : {FormatModuleValue(def)}\n" +
-                $"Speed : {FormatModuleValue(speed)}\n" +
-                $"Crit Rate : {FormatModuleValue(critRate)}\n" +
-                $"Crit Damage : {FormatModuleValue(critDamage)}";
+                $"{FormatModuleValue(hp)}\n" +
+                $"{FormatModuleValue(attack)}\n" +
+                $"{FormatModuleValue(def)}\n" +
+                $"{FormatModuleValue(speed)}\n" +
+                $"{FormatModuleValue(critRate)}\n" +
+                $"{FormatModuleValue(critDamage)}";
         }
 
         if (item is MechaBaseData baseData)
         {
             return
-                $"HP : {baseData.Hp}\n" +
-                $"Attack : {baseData.Attack}\n" +
-                $"Def : {baseData.Def}\n" +
-                $"Speed : {baseData.Speed}\n" +
-                $"Crit Rate : {baseData.CritRate}\n" +
-                $"Crit Damage : {baseData.CritDamage}";
+                $"{baseData.Hp}\n" +
+                $"{baseData.Attack}\n" +
+                $"{baseData.Def}\n" +
+                $"{baseData.Speed}\n" +
+                $"{baseData.CritRate}\n" +
+                $"{baseData.CritDamage}";
         }
 
         return item.name;
@@ -151,7 +204,6 @@ public class ItemInfoPopupUI : MonoBehaviour
 
     private string BuildDiffText(EntityRuntimeData current, EntityRuntimeData simulated)
     {
-
         string upHex = ColorUtility.ToHtmlStringRGBA(increaseColor);
         string downHex = ColorUtility.ToHtmlStringRGBA(decreaseColor);
         string neutralHex = ColorUtility.ToHtmlStringRGBA(neutralColor);

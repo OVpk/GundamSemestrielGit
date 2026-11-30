@@ -116,12 +116,12 @@ public class MechaStatsPopupUI : MonoBehaviour
         EntityRuntimeData runtimeData = targetMecha.GetCalculatedStats();
 
         statsText.text =
-            $"HP : {runtimeData.Hp}\n" +
-            $"Attack : {runtimeData.Attack}\n" +
-            $"Def : {runtimeData.Def}\n" +
-            $"Speed : {runtimeData.Speed}\n" +
-            $"Crit Rate : {runtimeData.CritRate}\n" +
-            $"Crit Damage : {runtimeData.CritDamage}";
+            $"{runtimeData.Hp}\n" +
+            $"{runtimeData.Attack}\n" +
+            $"{runtimeData.Def}\n" +
+            $"{runtimeData.Speed}\n" +
+            $"{runtimeData.CritRate}\n" +
+            $"{runtimeData.CritDamage}";
     }
 
     private void UpdateSetBonusesText()
