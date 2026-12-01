@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d599dc6cf81d355468948167f553ef20, type: 3}
+  m_Name: New Mission Data 2
+  m_EditorClassIdentifier: Assembly-CSharp::MissionData
+  missionName: Missionshdt
+  visual: {fileID: 964652291, guid: ec82d2c5d06546d47a719fdadf2cd338, type: 3}
+  icon1: {fileID: -908492005, guid: 994eeec2e3c3f9d40a81fae6ec88279e, type: 3}
+  icon2: {fileID: 21300000, guid: 218269f825627d3419348d7c5db10438, type: 3}
+  icon3: {fileID: 21300000, guid: 1db191059f1c63c48ace0efe0eb9357f, type: 3}
+  reward: 42274
+  waves:
+  - enemies:
+    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+  - enemies:
+    - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}
+    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+  - enemies:
+    - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}
+    - {fileID: 11400000, guid: ebd76565183a9d4428b4af03bc422b43, type: 2}
+    - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}

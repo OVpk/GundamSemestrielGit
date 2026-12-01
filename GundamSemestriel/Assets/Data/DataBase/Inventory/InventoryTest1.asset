@@ -37,8 +37,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: dfc5420b6a2044a4e95720be80f8ff27, type: 2}
   - {fileID: 11400000, guid: fe0fb2f5e99d447419edc698aa4932c6, type: 2}
   - {fileID: 11400000, guid: 43804b6acd845fd4a8431b7753ad8bd5, type: 2}
-  - {fileID: 11400000, guid: 88e90c21dff32ac488bdde6e59248967, type: 2}
-  - {fileID: 11400000, guid: f474351b22c63fb498f398c366242940, type: 2}
   jambesGauches:
   - {fileID: 11400000, guid: 397bdfbf2339e8d4aa54f1cacc3b4b3b, type: 2}
   - {fileID: 11400000, guid: f0443080a433c7f4788f76c2c2b8053c, type: 2}
