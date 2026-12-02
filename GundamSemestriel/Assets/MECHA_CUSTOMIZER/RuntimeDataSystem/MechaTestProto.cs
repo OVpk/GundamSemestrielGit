@@ -1,14 +1,17 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class MechaTestProto : MonoBehaviour
 {
+    public const int MaxSkillSlots = 3;
+
     [Header("Visuel")]
     [SerializeField] private MechaVisualAssembler visualAssembler;
 
     [Header("Base")]
     [SerializeField] private MechaBaseData baseData;
-    
+
     [Header("Modules")]
     [SerializeField] private ModuleData headModule;
     [SerializeField] private ModuleData leftArmModule;
@@ -16,24 +19,93 @@ public class MechaTestProto : MonoBehaviour
     [SerializeField] private ModuleData leftLegModule;
     [SerializeField] private ModuleData rightLegModule;
 
-    public MechaBaseData BaseData => baseData;
-    
-    public ModuleData[] Modules => new ModuleData[] 
-    { 
-        headModule, 
-        leftArmModule, 
-        rightArmModule, 
-        leftLegModule, 
-        rightLegModule 
-    };
-    
-    [SerializeField] private SkillData equippedSkill;
+    [Header("Skills")]
+    [SerializeField] private SkillData[] equippedSkills = new SkillData[MaxSkillSlots];
 
-    public SkillData EquippedSkill => equippedSkill;
+    public MechaBaseData BaseData => baseData;
+
+    public ModuleData[] Modules => new ModuleData[]
+    {
+        headModule,
+        leftArmModule,
+        rightArmModule,
+        leftLegModule,
+        rightLegModule
+    };
+
+    public SkillData[] EquippedSkills
+    {
+        get
+        {
+            EnsureSkillSlotsSize();
+            return equippedSkills;
+        }
+    }
+
+    // Rétrocompatibilité avec les scripts qui lisent encore un seul skill
+    public SkillData EquippedSkill => GetEquippedSkill(0);
+
+    private void OnValidate()
+    {
+        EnsureSkillSlotsSize();
+    }
+
+    private void EnsureSkillSlotsSize()
+    {
+        if (equippedSkills == null || equippedSkills.Length != MaxSkillSlots)
+        {
+            Array.Resize(ref equippedSkills, MaxSkillSlots);
+        }
+    }
+
+    public SkillData GetEquippedSkill(int slotIndex)
+    {
+        EnsureSkillSlotsSize();
+        if (slotIndex < 0 || slotIndex >= MaxSkillSlots) return null;
+        return equippedSkills[slotIndex];
+    }
 
     public void EquipSkill(SkillData skill)
     {
-        equippedSkill = skill;
+        EquipSkill(0, skill);
+    }
+
+    public void EquipSkill(int slotIndex, SkillData skill)
+    {
+        EnsureSkillSlotsSize();
+        if (slotIndex < 0 || slotIndex >= MaxSkillSlots) return;
+        equippedSkills[slotIndex] = skill;
+    }
+
+    public void UnequipSkill(int slotIndex)
+    {
+        EnsureSkillSlotsSize();
+        if (slotIndex < 0 || slotIndex >= MaxSkillSlots) return;
+        equippedSkills[slotIndex] = null;
+    }
+
+    public void SwapSkills(int slotIndexA, int slotIndexB)
+    {
+        EnsureSkillSlotsSize();
+        if (slotIndexA < 0 || slotIndexA >= MaxSkillSlots) return;
+        if (slotIndexB < 0 || slotIndexB >= MaxSkillSlots) return;
+        if (slotIndexA == slotIndexB) return;
+
+        (equippedSkills[slotIndexA], equippedSkills[slotIndexB]) =
+            (equippedSkills[slotIndexB], equippedSkills[slotIndexA]);
+    }
+
+    public bool IsSkillEquipped(SkillData skill)
+    {
+        if (skill == null) return false;
+        EnsureSkillSlotsSize();
+
+        for (int i = 0; i < equippedSkills.Length; i++)
+        {
+            if (equippedSkills[i] == skill)
+                return true;
+        }
+        return false;
     }
 
     public ScriptableObject GetEquippedPart(MechaPartType partType)
@@ -54,7 +126,7 @@ public class MechaTestProto : MonoBehaviour
     {
         GameObject prefabToEquip = null;
 
-        if (partType == MechaPartType.Torse && data is MechaBaseData bd) 
+        if (partType == MechaPartType.Torse && data is MechaBaseData bd)
         {
             baseData = bd;
             if (bd.Set != null)
@@ -83,7 +155,7 @@ public class MechaTestProto : MonoBehaviour
             visualAssembler.UpdatePartVisual(partType, prefabToEquip);
         }
     }
-    
+
     public int GetEquippedSetCount(SetData targetSet)
     {
         if (targetSet == null) return 0;
@@ -98,7 +170,7 @@ public class MechaTestProto : MonoBehaviour
 
         return count;
     }
-    
+
     public EntityRuntimeData GetCalculatedStats()
     {
         return new EntityRuntimeData(BaseData, Modules);
@@ -125,7 +197,7 @@ public class MechaTestProto : MonoBehaviour
 
         return counts;
     }
-    
+
     public EntityRuntimeData GetSimulatedStats(MechaPartType partType, ScriptableObject candidatePart)
     {
         MechaBaseData simBase = baseData;
@@ -166,7 +238,7 @@ public class MechaTestProto : MonoBehaviour
     public void DisplayCalculatedStats()
     {
         var runtimeData = new EntityRuntimeData(BaseData, Modules);
-        
+
         Debug.Log($"Stats finales en jeu :\n" +
                   $"HP : {runtimeData.Hp}\n" +
                   $"Attack : {runtimeData.Attack}\n" +

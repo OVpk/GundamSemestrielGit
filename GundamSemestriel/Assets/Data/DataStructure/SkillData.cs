@@ -14,6 +14,13 @@ public enum SkillValueMode
     Percentage
 }
 
+public enum SkillCategory
+{
+    Bleu,
+    Rouge,
+    Vert
+}
+
 public abstract class SkillData : ScriptableObject
 {
     [Header("Infos générales")]
@@ -21,11 +28,17 @@ public abstract class SkillData : ScriptableObject
     [TextArea]
     [SerializeField] private string description;
 
+    [SerializeField] private SkillCategory category;
+    
     [Header("Cooldown")]
     [SerializeField] private float cooldown;
+    
+    [SerializeField] private Sprite icon;
 
     public string SkillName => skillName;
     public string Description => description;
+    public SkillCategory Category => category;
+    public Sprite Icon => icon;
     public float Cooldown => cooldown;
     
     public virtual void Execute(SkillContext context)

@@ -24,6 +24,31 @@ public class MechaInventory : ScriptableObject
     public List<ModuleData> jambesGauches = new List<ModuleData>();
     public List<ModuleData> jambesDroites = new List<ModuleData>();
 
+    [Header("Skills (SkillData)")]
+    public List<SkillData> skills = new List<SkillData>();
+
+    public List<SkillData> GetAvailableSkills(MechaTestProto mecha)
+    {
+        List<SkillData> available = new List<SkillData>();
+
+        foreach (SkillData skill in skills)
+        {
+            if (skill != null)
+                available.Add(skill);
+        }
+
+        if (mecha != null && mecha.EquippedSkills != null)
+        {
+            foreach (SkillData equipped in mecha.EquippedSkills)
+            {
+                if (equipped != null)
+                    available.Remove(equipped);
+            }
+        }
+
+        return available;
+    }
+
     public List<SetData> GetOwnedSetsForPart(MechaPartType partType)
     {
         List<SetData> ownedSets = new List<SetData>();
