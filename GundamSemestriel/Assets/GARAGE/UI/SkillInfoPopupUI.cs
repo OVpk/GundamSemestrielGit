@@ -5,13 +5,11 @@ using UnityEngine.UI;
 
 public class SkillInfoPopupUI : MonoBehaviour
 {
-    [Header("Références UI")]
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private Image iconImage;
     [SerializeField] private TMP_Text nameText;
     [SerializeField] private TMP_Text descriptionText;
 
-    [Header("Animation")]
     [SerializeField] private float fadeDuration = 0.2f;
 
     public bool IsVisible => isVisible;
@@ -39,7 +37,6 @@ public class SkillInfoPopupUI : MonoBehaviour
 
         if (isVisible)
         {
-            // Déjà ouverte : si un fade-out était en cours, on revient proprement à 1
             if (canvasGroup != null && canvasGroup.alpha < 1f)
                 StartFade(1f, true);
             return;

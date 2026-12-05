@@ -10,7 +10,7 @@ public class SkillSlotUI : MonoBehaviour,
     IDragHandler,
     IEndDragHandler
 {
-    [Header("Visuel")]
+    
     [SerializeField] private Image iconImage;
     [SerializeField] private Sprite emptySlotSprite;
     [SerializeField] private GameObject selectionHighlight;
@@ -126,8 +126,6 @@ public class SkillSlotUI : MonoBehaviour,
 
     public void OnBeginDrag(PointerEventData eventData)
     {
-        // Le passage en scroll parent se fait dans OnDrag une fois le seuil dépassé,
-        // afin d'éviter qu'un léger tremblement du doigt n'annule l'appui long.
     }
 
     public void OnDrag(PointerEventData eventData)

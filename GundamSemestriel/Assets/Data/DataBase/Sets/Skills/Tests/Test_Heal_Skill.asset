@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Test_Heal_Skill
   m_EditorClassIdentifier: Assembly-CSharp::HealSkillData
   skillName: Urgent Repair
-  description: 
+  description: Bah cest le Heal
+  category: 0
   cooldown: 30
+  icon: {fileID: 21300000, guid: 75d4c87afe8f7c244b3aa8fdbf86d8a6, type: 3}
   instantHealTarget: 1
   instantHealMode: 1
   instantHealValue: 15

@@ -5,11 +5,11 @@ using UnityEngine.UI;
 
 public class SkillEquipMenuUI : MonoBehaviour
 {
-    [Header("Données")]
+    [Header("Data")]
     [SerializeField] private MechaInventory inventory;
     [SerializeField] private MechaTestProto targetMecha;
 
-    [Header("Inventaire Scrollable")]
+    [Header("Inventaire")]
     [SerializeField] private ScrollRect inventoryScrollRect;
     [SerializeField] private RectTransform inventoryDropZone;
     [SerializeField] private GridLayoutGroup inventoryGrid;
@@ -21,11 +21,11 @@ public class SkillEquipMenuUI : MonoBehaviour
     [Header("Slots Équipés (3)")]
     [SerializeField] private SkillSlotUI[] equippedSlots = new SkillSlotUI[MechaTestProto.MaxSkillSlots];
 
-    [Header("Popup Info")]
+    [Header("Popup")]
     [SerializeField] private SkillInfoPopupUI infoPopup;
     [SerializeField] private bool hidePopupOnDragStart = true;
 
-    [Header("Drag & Drop (Appui long)")]
+    [Header("Drag and Drop (Appui long)")]
     [SerializeField] private Canvas rootCanvas;
     [SerializeField] private Image dragGhostImage;
     [SerializeField] private float holdDuration = 0.3f;
@@ -67,7 +67,6 @@ public class SkillEquipMenuUI : MonoBehaviour
 
     private void Start()
     {
-        // Recalcule la grille après la première passe de layout du Canvas
         ApplyGridLayout();
     }
 
@@ -223,7 +222,6 @@ public class SkillEquipMenuUI : MonoBehaviour
 
         if (!sourceSlot.IsEquippedSlot)
         {
-            // Depuis l'inventaire : équiper si relâché sur un slot équipé
             int targetSlotIndex = GetEquippedSlotIndexAtPosition(screenPosition);
             if (targetSlotIndex >= 0)
             {
@@ -234,8 +232,6 @@ public class SkillEquipMenuUI : MonoBehaviour
         }
         else
         {
-            // Depuis un slot équipé :
-            // 1. Relâché sur un autre slot équipé -> échange les deux slots
             int targetSlotIndex = GetEquippedSlotIndexAtPosition(screenPosition);
             if (targetSlotIndex >= 0)
             {
@@ -248,7 +244,6 @@ public class SkillEquipMenuUI : MonoBehaviour
                 return;
             }
 
-            // 2. Relâché dans l'espace de l'inventaire -> déséquipe
             if (inventoryDropZone != null &&
                 RectTransformUtility.RectangleContainsScreenPoint(inventoryDropZone, screenPosition, uiCamera))
             {

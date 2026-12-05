@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Test_Shield_Skill
   m_EditorClassIdentifier: Assembly-CSharp::ShieldSkillData
   skillName: Power Shield
-  description: 
+  description: Bah c le shield
+  category: 0
   cooldown: 30
+  icon: {fileID: 21300000, guid: 2679c518234a06f46a9e90ebf6684198, type: 3}
   target: 1
   affectedStat: 2
   boostMode: 0
