@@ -7991,7 +7991,7 @@ MonoBehaviour:
   leftLegModule: {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
   rightLegModule: {fileID: 11400000, guid: ea789ee556e0bbc40a960c5303320076, type: 2}
   equippedSkills:
-  - {fileID: 11400000, guid: 759ebccd3a46a9c41aadbe4b123e8826, type: 2}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
 --- !u!1 &1735885835

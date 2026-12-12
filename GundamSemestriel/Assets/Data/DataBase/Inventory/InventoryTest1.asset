@@ -50,6 +50,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ea789ee556e0bbc40a960c5303320076, type: 2}
   - {fileID: 11400000, guid: 7bca6ab8235de6c4aba4c8518d66baba, type: 2}
   skills:
-  - {fileID: 11400000, guid: a9c1194ebef32b14b818e7ec6de3360c, type: 2}
-  - {fileID: 11400000, guid: ec86fb0471ed2cb4091c23120d0859cc, type: 2}
-  - {fileID: 11400000, guid: 759ebccd3a46a9c41aadbe4b123e8826, type: 2}
+  - {fileID: 11400000, guid: 18df15e6fbda3a24cb1a63bc66154fa6, type: 2}
+  - {fileID: 11400000, guid: 69e7968afacefa3448986cf508acab31, type: 2}
+  - {fileID: 11400000, guid: 34eb4555ccc703b44a9dfb8902404b87, type: 2}
+  - {fileID: 11400000, guid: 28954ab00d40c3641a847223f19fe6ec, type: 2}
+  - {fileID: 11400000, guid: 88402354b677f4541929f54dc704237e, type: 2}
+  - {fileID: 11400000, guid: 5863b738ff9deff42be1f418aa84e594, type: 2}
