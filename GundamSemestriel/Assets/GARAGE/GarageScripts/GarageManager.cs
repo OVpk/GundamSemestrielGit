@@ -9,6 +9,7 @@ public class GarageManager : MonoBehaviour
     private enum GarageStep
     {
         MainMenu,
+        MissionSelection,
         BodyPartSelection,
         SetSelection,
         ItemSelection,
@@ -32,6 +33,7 @@ public class GarageManager : MonoBehaviour
     public RectTransform topButtonsContainer;
     public RectTransform bottomButtonsContainer;
     public GameObject enterCustomizationButton;
+    public MissionListUI missionListMenu;
     public float uiSlideMargin = 120f;
     public float uiSlideDuration = 0.35f;
 
@@ -105,6 +107,12 @@ public class GarageManager : MonoBehaviour
             infoButtonShownPos = infoButtonContainer.anchoredPosition;
             HideInfoButtonImmediate();
         }
+        
+        if (missionListMenu != null)
+        {
+            missionListMenu.OnMissionSelected += HandleMissionSelected;
+            missionListMenu.HideImmediate();
+        }
 
         CacheInitialMechaTransform();
 
@@ -166,6 +174,9 @@ public class GarageManager : MonoBehaviour
             itemCarousel.OnItemClicked -= HandleItemClicked;
             itemCarousel.OnIndexChanged -= HandleItemFocused;
         }
+        
+        if (missionListMenu != null)
+            missionListMenu.OnMissionSelected -= HandleMissionSelected;
     }
 
     private void CacheInitialMechaTransform()
@@ -213,6 +224,35 @@ public class GarageManager : MonoBehaviour
         SaveMechaToData();
         SceneManager.LoadScene("Fight");
     }
+    
+    public void OpenMissionSelection()
+    {
+        if (currentStep != GarageStep.MainMenu) return;
+
+        currentStep = GarageStep.MissionSelection;
+
+        if (enterCustomizationButton != null) enterCustomizationButton.SetActive(false);
+        SetBodyPartUIVisible(false);
+        if (skillEquipMenu != null) skillEquipMenu.HideImmediate();
+        if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
+        if (backButton != null) backButton.SetActive(true);
+
+        SlideMainMenuUI(show: false);
+        UpdateInfoButtonVisibility();
+        FadeOverlayTo(maxAlpha);
+
+        if (missionListMenu != null) missionListMenu.Show();
+    }
+
+    private void HandleMissionSelected(MissionData selectedMission)
+    {
+        if (selectedMission == null) return;
+
+        if (GlobalRuntimeDatas.Instance != null)
+            GlobalRuntimeDatas.Instance.selectedMission = selectedMission;
+
+        GoBattle();
+    }
 
     public void OpenCustomization()
     {
@@ -224,6 +264,8 @@ public class GarageManager : MonoBehaviour
         if (skillEquipMenu != null) skillEquipMenu.HideImmediate();
         SetBodyPartUIVisible(true);
         if (backButton != null) backButton.SetActive(true);
+        
+        if (missionListMenu != null) missionListMenu.HideImmediate();
 
         SlideMainMenuUI(show: false);
         UpdateInfoButtonVisibility();
@@ -257,6 +299,9 @@ public class GarageManager : MonoBehaviour
         if (backButton != null) backButton.SetActive(false);
         if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
+        
+        if (missionListMenu != null) missionListMenu.Hide();
+        FadeOverlayTo(0f);
 
         SlideMainMenuUI(show: true);
         UpdateInfoButtonVisibility();
@@ -528,6 +573,10 @@ public class GarageManager : MonoBehaviour
                 break;
 
             case GarageStep.BodyPartSelection:
+                ReturnToMainMenu();
+                break;
+            
+            case GarageStep.MissionSelection:
                 ReturnToMainMenu();
                 break;
         }

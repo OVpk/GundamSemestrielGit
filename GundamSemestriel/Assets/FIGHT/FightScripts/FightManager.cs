@@ -73,7 +73,12 @@ public class FightManager : MonoBehaviour
             waveFadeImage.gameObject.SetActive(false);
 
         if (!manualMode && GlobalRuntimeDatas.Instance != null)
+        {
             LoadPlayerDatas();
+
+            if (GlobalRuntimeDatas.Instance.selectedMission != null)
+                missionData = GlobalRuntimeDatas.Instance.selectedMission;
+        }
 
         InitPlayer();
 
@@ -456,6 +461,12 @@ public class FightManager : MonoBehaviour
             else
             {
                 Debug.Log($"VICTOIRE JOUEUR : Toutes les vagues ({missionData?.WaveCount ?? 0}) ont été vaincues !");
+
+                if (!manualMode && GlobalRuntimeDatas.Instance != null && missionData != null)
+                {
+                    GlobalRuntimeDatas.Instance.MarkMissionCompleted(missionData);
+                }
+
                 StopAllCoroutines();
                 if (!manualMode) SceneManager.LoadScene("GarageSceneTest");
             }
