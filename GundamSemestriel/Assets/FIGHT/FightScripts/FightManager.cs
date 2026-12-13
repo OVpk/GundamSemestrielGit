@@ -13,11 +13,8 @@ public class FightManager : MonoBehaviour
     public static event Action<int> OnWaveChanged;
     public event Action<FightEntity, SkillData> OnSkillTriggered;
 
-    [Header("Mode Solo")]
-    public bool singleMecha = false;
-
-    [Header("Équipe Joueur")]
-    [SerializeField] private MechaTestProto[] playerMechas = new MechaTestProto[3];
+    [Header("Mecha Joueur")]
+    [SerializeField] private MechaTestProto playerMecha;
     public bool manualMode = false;
 
     [Header("Mission & Slots Ennemis")]
@@ -34,19 +31,17 @@ public class FightManager : MonoBehaviour
     [SerializeField] private TMP_Text waveFadeText;
     [SerializeField] private float fadeDuration = 0.6f;
     [SerializeField] private float waveHoldDuration = 1f;
-    
+
     [Header("Vitesse de combat")]
     [SerializeField] private TMP_Text speedButtonText;
     [Min(1)]
     [SerializeField] private int combatSpeedMultiplier = 1;
 
-    public FightEntity[] PlayerTeam { get; private set; } = new FightEntity[3];
+    public FightEntity[] PlayerTeam { get; private set; } = new FightEntity[1];
+    public FightEntity PlayerEntity => PlayerTeam[0];
     public FightEntity[] EnemyTeam { get; private set; } = new FightEntity[3];
     public bool IsBattleActive => isBattleActive;
     public int CurrentWaveNumber => currentWaveIndex + 1;
-    public int ActivePlayerMechaCount =>
-        playerMechas == null ? 0 : (singleMecha ? Mathf.Min(1, playerMechas.Length) : playerMechas.Length);
-    
     public int CombatSpeedMultiplier => Mathf.Max(1, combatSpeedMultiplier);
 
     private readonly GameObject[] spawnedEnemyVisuals = new GameObject[3];
@@ -54,7 +49,6 @@ public class FightManager : MonoBehaviour
 
     private int currentWaveIndex;
     private int currentTargetEnemyIndex;
-    private int currentTargetPlayerIndex;
     private bool isBattleActive;
     private bool isTransitioningWave;
     private bool isManualFocusActive;
@@ -78,76 +72,63 @@ public class FightManager : MonoBehaviour
         if (waveFadeImage != null)
             waveFadeImage.gameObject.SetActive(false);
 
-        ApplySingleMechaState();
-
         if (!manualMode && GlobalRuntimeDatas.Instance != null)
             LoadPlayerDatas();
 
-        InitPlayerTeam();
+        InitPlayer();
 
         currentWaveIndex = 0;
         isTransitioningWave = false;
         InitCurrentWave();
 
-        SelectRandomTarget(PlayerTeam, ref currentTargetPlayerIndex);
-
         OnFMReady?.Invoke(); //ETHAN
-    }
-
-    private void ApplySingleMechaState()
-    {
-        if (!singleMecha || playerMechas == null) return;
-
-        for (int i = 1; i < playerMechas.Length; i++)
-        {
-            if (playerMechas[i] != null)
-            {
-                playerMechas[i].gameObject.SetActive(false);
-            }
-        }
     }
 
     private void LoadPlayerDatas()
     {
-        if (playerMechas == null || GlobalRuntimeDatas.Instance?.mechas == null) return;
+        if (playerMecha == null || GlobalRuntimeDatas.Instance?.mechas == null || GlobalRuntimeDatas.Instance.mechas.Length == 0)
+            return;
 
-        int count = Mathf.Min(ActivePlayerMechaCount, GlobalRuntimeDatas.Instance.mechas.Length);
-        for (int i = 0; i < count; i++)
+        MechaTestProto mechaToLoad = GlobalRuntimeDatas.Instance.mechas[0];
+        if (mechaToLoad == null) return;
+
+        playerMecha.EquipPart(MechaPartType.Torse, mechaToLoad.GetEquippedPart(MechaPartType.Torse));
+        playerMecha.EquipPart(MechaPartType.Tete, mechaToLoad.GetEquippedPart(MechaPartType.Tete));
+        playerMecha.EquipPart(MechaPartType.BrasGauche, mechaToLoad.GetEquippedPart(MechaPartType.BrasGauche));
+        playerMecha.EquipPart(MechaPartType.BrasDroit, mechaToLoad.GetEquippedPart(MechaPartType.BrasDroit));
+        playerMecha.EquipPart(MechaPartType.JambeGauche, mechaToLoad.GetEquippedPart(MechaPartType.JambeGauche));
+        playerMecha.EquipPart(MechaPartType.JambeDroite, mechaToLoad.GetEquippedPart(MechaPartType.JambeDroite));
+
+        for (int i = 0; i < MechaTestProto.MaxSkillSlots; i++)
         {
-            MechaTestProto currentMecha = playerMechas[i];
-            MechaTestProto mechaToLoad = GlobalRuntimeDatas.Instance.mechas[i];
-            if (currentMecha == null || mechaToLoad == null) continue;
-
-            currentMecha.EquipPart(MechaPartType.Torse, mechaToLoad.GetEquippedPart(MechaPartType.Torse));
-            currentMecha.EquipPart(MechaPartType.Tete, mechaToLoad.GetEquippedPart(MechaPartType.Tete));
-            currentMecha.EquipPart(MechaPartType.BrasGauche, mechaToLoad.GetEquippedPart(MechaPartType.BrasGauche));
-            currentMecha.EquipPart(MechaPartType.BrasDroit, mechaToLoad.GetEquippedPart(MechaPartType.BrasDroit));
-            currentMecha.EquipPart(MechaPartType.JambeGauche, mechaToLoad.GetEquippedPart(MechaPartType.JambeGauche));
-            currentMecha.EquipPart(MechaPartType.JambeDroite, mechaToLoad.GetEquippedPart(MechaPartType.JambeDroite));
-            currentMecha.EquipSkill(mechaToLoad.EquippedSkill);
+            SkillData skill = mechaToLoad.GetEquippedSkill(i);
+            if (skill != null)
+                playerMecha.EquipSkill(i, skill);
+            else
+                playerMecha.UnequipSkill(i);
         }
     }
 
-    private void InitPlayerTeam()
+    private void InitPlayer()
     {
-        if (playerMechas == null) return;
-
-        int activeCount = Mathf.Min(ActivePlayerMechaCount, PlayerTeam.Length);
-
-        for (int i = 0; i < PlayerTeam.Length; i++)
+        if (PlayerTeam[0] != null)
         {
-            if (PlayerTeam[i] != null)
+            PlayerTeam[0].OnDeath -= HandlePlayerDeath;
+            PlayerTeam[0] = null;
+        }
+
+        if (playerMecha != null && playerMecha.BaseData != null)
+        {
+            var runtimeData = new EntityRuntimeData(playerMecha.BaseData, playerMecha.Modules);
+
+            SkillData[] equippedSkills = new SkillData[MechaTestProto.MaxSkillSlots];
+            for (int i = 0; i < MechaTestProto.MaxSkillSlots; i++)
             {
-                PlayerTeam[i].OnDeath -= HandlePlayerDeath;
-                PlayerTeam[i] = null;
+                equippedSkills[i] = playerMecha.GetEquippedSkill(i);
             }
 
-            if (i < activeCount && playerMechas[i]?.BaseData != null)
-            {
-                var runtimeData = new EntityRuntimeData(playerMechas[i].BaseData, playerMechas[i].Modules);
-                PlayerTeam[i] = new FightEntity(runtimeData, playerMechas[i].name, playerMechas[i].EquippedSkill);
-                PlayerTeam[i].OnDeath += HandlePlayerDeath;
-            }
+            PlayerTeam[0] = new FightEntity(runtimeData, playerMecha.name, equippedSkills);
+            PlayerTeam[0].OnDeath += HandlePlayerDeath;
         }
     }
 
@@ -219,52 +200,48 @@ public class FightManager : MonoBehaviour
     //ETHAN
     public FightEntity GetPlayerEntity(MechaTestProto mecha)
     {
-        if (mecha == null || playerMechas == null) return null;
-
-        int count = Mathf.Min(ActivePlayerMechaCount, PlayerTeam.Length);
-        for (int i = 0; i < count; i++)
-        {
-            if (playerMechas[i] == mecha)
-                return PlayerTeam[i];
-        }
-        return null;
+        return mecha != null && mecha == playerMecha ? PlayerEntity : null;
     }
 
-    public bool TryTriggerSkill(MechaTestProto mecha)
+    public bool TryTriggerPlayerSkill(int slotIndex = 0)
+    {
+        return TryTriggerSkill(PlayerEntity, slotIndex);
+    }
+
+    public bool TryTriggerSkill(MechaTestProto mecha, int slotIndex = 0)
     {
         FightEntity caster = GetPlayerEntity(mecha);
-        return TryTriggerSkill(caster);
+        return TryTriggerSkill(caster, slotIndex);
     }
 
-    public bool TryTriggerSkill(FightEntity caster)
+    public bool TryTriggerSkill(FightEntity caster, int slotIndex = 0)
     {
-        if (!isBattleActive || caster == null || !caster.IsSkillReady)
+        if (!isBattleActive || caster == null || !caster.IsSkillReadyAt(slotIndex))
             return false;
 
-        bool isPlayer = Array.IndexOf(PlayerTeam, caster) >= 0;
+        SkillData skill = caster.GetEquippedSkill(slotIndex);
+        if (skill == null)
+            return false;
+
+        bool isPlayer = caster == PlayerEntity;
 
         FightEntity[] allies = isPlayer ? PlayerTeam : EnemyTeam;
         FightEntity[] enemies = isPlayer ? EnemyTeam : PlayerTeam;
         FightEntity currentTarget = isPlayer
             ? EnemyTeam[currentTargetEnemyIndex]
-            : PlayerTeam[currentTargetPlayerIndex];
+            : PlayerEntity;
 
         SkillContext context = new SkillContext(caster, allies, enemies, currentTarget, this);
 
-        caster.StartSkillCooldown();
-        caster.EquippedSkill.Execute(context);
-        OnSkillTriggered?.Invoke(caster, caster.EquippedSkill);
+        caster.StartSkillCooldown(slotIndex);
+        skill.Execute(context);
+        OnSkillTriggered?.Invoke(caster, skill);
 
         return true;
     }
 
     private void HandlePlayerDeath(FightEntity deadEntity)
     {
-        if (PlayerTeam[currentTargetPlayerIndex] == deadEntity)
-        {
-            SelectRandomTarget(PlayerTeam, ref currentTargetPlayerIndex);
-        }
-
         CheckBattleStatus();
     }
 
@@ -293,16 +270,16 @@ public class FightManager : MonoBehaviour
 
         CheckBattleStatus();
     }
-    
+
     public void StartBattle()
     {
-        if (!IsTeamAlive(PlayerTeam) || !IsTeamAlive(EnemyTeam))
+        if (!IsPlayerAlive() || !IsTeamAlive(EnemyTeam))
             return;
 
         isBattleActive = true;
         ApplyCombatSpeed();
 
-        StartTeamCoroutines(PlayerTeam, true);
+        battleCoroutines.Add(StartCoroutine(EntityAttackRoutine(PlayerEntity, true)));
         StartTeamCoroutines(EnemyTeam, false);
         StartEnemySkillCoroutines();
 
@@ -387,8 +364,6 @@ public class FightManager : MonoBehaviour
 
             if (!isBattleActive) yield break;
 
-            SelectRandomTarget(PlayerTeam, ref currentTargetPlayerIndex);
-
             if (!isManualFocusActive)
             {
                 SelectRandomTarget(EnemyTeam, ref currentTargetEnemyIndex);
@@ -406,7 +381,7 @@ public class FightManager : MonoBehaviour
 
             FightEntity target = isPlayerTeam
                 ? EnemyTeam[currentTargetEnemyIndex]
-                : PlayerTeam[currentTargetPlayerIndex];
+                : PlayerEntity;
 
             if (target != null && !target.IsDead)
             {
@@ -448,7 +423,7 @@ public class FightManager : MonoBehaviour
         if (!isBattleActive || isTransitioningWave)
             return;
 
-        bool playerAlive = IsTeamAlive(PlayerTeam);
+        bool playerAlive = IsPlayerAlive();
         bool enemyAlive = IsTeamAlive(EnemyTeam);
 
         if (playerAlive && enemyAlive)
@@ -555,6 +530,11 @@ public class FightManager : MonoBehaviour
         }
     }
 
+    private bool IsPlayerAlive()
+    {
+        return PlayerEntity != null && !PlayerEntity.IsDead;
+    }
+
     private bool IsTeamAlive(FightEntity[] team)
     {
         foreach (FightEntity entity in team)
@@ -578,7 +558,7 @@ public class FightManager : MonoBehaviour
             focusIndicator.SetActive(true);
         }
     }
-    
+
     public void ToggleCombatSpeed()
     {
         int nextSpeed = CombatSpeedMultiplier == 1 ? 2 : 1;
@@ -627,7 +607,7 @@ public class FightManager : MonoBehaviour
     {
         ResetTimeScale();
     }
-    
+
     #region Debug ContextMenu
 
     [ContextMenu("Debug - Tuer tous les ennemis")]
@@ -636,10 +616,10 @@ public class FightManager : MonoBehaviour
         KillTeam(EnemyTeam, "ennemis");
     }
 
-    [ContextMenu("Debug - Tuer tous les joueurs")]
-    private void DebugKillAllPlayers()
+    [ContextMenu("Debug - Tuer le joueur")]
+    private void DebugKillPlayer()
     {
-        KillTeam(PlayerTeam, "joueurs");
+        KillTeam(PlayerTeam, "joueur");
     }
 
     private void KillTeam(FightEntity[] team, string teamLabel)
@@ -652,7 +632,7 @@ public class FightManager : MonoBehaviour
 
         if (!isBattleActive || team == null)
         {
-            Debug.LogWarning($"[Debug] Impossible de tuer les {teamLabel} : aucun combat actif.");
+            Debug.LogWarning($"[Debug] Impossible de tuer le/les {teamLabel} : aucun combat actif.");
             return;
         }
 

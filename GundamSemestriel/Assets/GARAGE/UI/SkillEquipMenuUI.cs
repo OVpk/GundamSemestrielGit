@@ -1,8 +1,10 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class SkillEquipMenuUI : MonoBehaviour
 {
     [Header("Data")]
@@ -32,6 +34,10 @@ public class SkillEquipMenuUI : MonoBehaviour
     [SerializeField] private float dragCancelThreshold = 20f;
     [SerializeField] private float ghostScale = 1.1f;
 
+    [Header("Fade")]
+    [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private float fadeDuration = 0.25f;
+
     public float HoldDuration => holdDuration;
     public float DragCancelThreshold => dragCancelThreshold;
 
@@ -41,9 +47,12 @@ public class SkillEquipMenuUI : MonoBehaviour
     private SkillSlotUI selectedSlot;
     private SkillSlotUI currentDraggedSlot;
     private Camera uiCamera;
+    private Coroutine fadeCoroutine;
 
     private void Awake()
     {
+        EnsureCanvasGroup();
+
         if (rootCanvas == null)
             rootCanvas = GetComponentInParent<Canvas>();
 
@@ -82,6 +91,95 @@ public class SkillEquipMenuUI : MonoBehaviour
                 ClearSelectionAndHidePopup();
             }
         }
+    }
+
+    private CanvasGroup EnsureCanvasGroup()
+    {
+        if (canvasGroup == null)
+        {
+            canvasGroup = GetComponent<CanvasGroup>();
+            if (canvasGroup == null)
+                canvasGroup = gameObject.AddComponent<CanvasGroup>();
+        }
+        return canvasGroup;
+    }
+
+    public void Show()
+    {
+        CanvasGroup cg = EnsureCanvasGroup();
+
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+
+        if (!gameObject.activeSelf)
+        {
+            cg.alpha = 0f;
+            gameObject.SetActive(true);
+        }
+
+        cg.interactable = true;
+        cg.blocksRaycasts = true;
+
+        fadeCoroutine = StartCoroutine(FadeRoutine(1f, disableOnComplete: false));
+    }
+
+    public void Hide()
+    {
+        CancelSkillDrag();
+        ClearSelectionAndHidePopup();
+
+        if (!gameObject.activeSelf) return;
+
+        CanvasGroup cg = EnsureCanvasGroup();
+        cg.interactable = false;
+        cg.blocksRaycasts = false;
+
+        if (fadeCoroutine != null)
+            StopCoroutine(fadeCoroutine);
+
+        fadeCoroutine = StartCoroutine(FadeRoutine(0f, disableOnComplete: true));
+    }
+
+    public void HideImmediate()
+    {
+        CancelSkillDrag();
+        ClearSelectionAndHidePopup();
+
+        if (fadeCoroutine != null)
+        {
+            StopCoroutine(fadeCoroutine);
+            fadeCoroutine = null;
+        }
+
+        CanvasGroup cg = EnsureCanvasGroup();
+        cg.alpha = 0f;
+        cg.interactable = false;
+        cg.blocksRaycasts = false;
+        gameObject.SetActive(false);
+    }
+
+    private IEnumerator FadeRoutine(float targetAlpha, bool disableOnComplete)
+    {
+        CanvasGroup cg = EnsureCanvasGroup();
+        float startAlpha = cg.alpha;
+        float elapsed = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = fadeDuration > 0f ? Mathf.Clamp01(elapsed / fadeDuration) : 1f;
+            cg.alpha = Mathf.Lerp(startAlpha, targetAlpha, t);
+            yield return null;
+        }
+
+        cg.alpha = targetAlpha;
+        fadeCoroutine = null;
+
+        if (disableOnComplete)
+            gameObject.SetActive(false);
     }
 
     public void SetTargetMecha(MechaTestProto mecha)

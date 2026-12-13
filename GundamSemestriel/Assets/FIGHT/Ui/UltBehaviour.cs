@@ -10,9 +10,11 @@ public class UltBehaviour : MonoBehaviour
     [SerializeField] private Button ultButton;
     [SerializeField] private Image cooldownImage;
     [SerializeField] private TMP_Text cooldownText;
-    [SerializeField] private MechaTestProto mecha;
-    
     [SerializeField] private TMP_Text skillNameText;
+
+    [Header("Slot de Compétence")]
+    [Range(0, MechaTestProto.MaxSkillSlots - 1)]
+    [SerializeField] private int skillSlotIndex = 0;
 
     private FightEntity boundEntity;
     private float cooldownDuration;
@@ -35,7 +37,7 @@ public class UltBehaviour : MonoBehaviour
     {
         KillTweens();
     }
-    
+
     private void HandleEntityDeath(FightEntity deadEntity)
     {
         KillTweens();
@@ -46,69 +48,88 @@ public class UltBehaviour : MonoBehaviour
     {
         UnbindEntity();
 
-        if (fightManager == null || mecha == null)
+        if (fightManager == null)
         {
-            UpdateSkillNameUI();
+            UpdateSkillNameUI(null);
             SetButtonDisabled();
             return;
         }
 
-        boundEntity = fightManager.GetPlayerEntity(mecha);
+        boundEntity = fightManager.PlayerEntity;
+        SkillData skill = boundEntity != null ? boundEntity.GetEquippedSkill(skillSlotIndex) : null;
 
-        if (boundEntity == null || boundEntity.EquippedSkill == null)
+        if (boundEntity == null || skill == null)
         {
-            UpdateSkillNameUI();
+            UpdateSkillNameUI(skill);
             SetButtonDisabled();
             return;
         }
 
-        UpdateSkillNameUI();
+        UpdateSkillNameUI(skill);
         SetCooldownDisplay(false);
 
-        cooldownDuration = boundEntity.EquippedSkill.Cooldown;
+        cooldownDuration = skill.Cooldown;
         boundEntity.OnDeath += HandleEntityDeath;
 
-        cooldownImage.fillAmount = 0f;
-        cooldownImage.gameObject.SetActive(false);
-        ultButton.interactable = !boundEntity.IsDead;
+        if (cooldownImage != null)
+        {
+            cooldownImage.fillAmount = 0f;
+            cooldownImage.gameObject.SetActive(false);
+        }
+
+        if (ultButton != null)
+            ultButton.interactable = !boundEntity.IsDead;
     }
 
     public void StartCooldown()
     {
         if (fightManager == null || boundEntity == null) return;
-        if (!fightManager.TryTriggerSkill(boundEntity)) return;
+        if (!fightManager.TryTriggerSkill(boundEntity, skillSlotIndex)) return;
         if (cooldownDuration <= 0f) return;
 
         KillTweens();
 
-        ultButton.interactable = false;
+        if (ultButton != null)
+            ultButton.interactable = false;
+
         SetCooldownDisplay(true);
 
-        cooldownImage.fillAmount = 1f;
-        cooldownText.text = $"{Mathf.CeilToInt(cooldownDuration)}s";
-        cooldownImage.gameObject.SetActive(true);
+        if (cooldownImage != null)
+        {
+            cooldownImage.fillAmount = 1f;
+            cooldownImage.gameObject.SetActive(true);
+        }
+
+        if (cooldownText != null)
+            cooldownText.text = $"{Mathf.CeilToInt(cooldownDuration)}s";
 
         cooldownTextTween = DOVirtual.Float(cooldownDuration, 0f, cooldownDuration, value =>
             {
-                cooldownText.text = $"{Mathf.CeilToInt(value)}s";
+                if (cooldownText != null)
+                    cooldownText.text = $"{Mathf.CeilToInt(value)}s";
             })
             .SetEase(Ease.Linear);
 
-        cooldownFillTween = cooldownImage.DOFillAmount(0f, cooldownDuration)
-            .SetEase(Ease.Linear)
-            .OnComplete(() =>
-            {
-                cooldownImage.gameObject.SetActive(false);
-                SetCooldownDisplay(false);
+        if (cooldownImage != null)
+        {
+            cooldownFillTween = cooldownImage.DOFillAmount(0f, cooldownDuration)
+                .SetEase(Ease.Linear)
+                .OnComplete(() =>
+                {
+                    cooldownImage.gameObject.SetActive(false);
+                    SetCooldownDisplay(false);
 
-                if (boundEntity != null && !boundEntity.IsDead)
-                    ultButton.interactable = true;
-            });
+                    if (boundEntity != null && !boundEntity.IsDead && ultButton != null)
+                        ultButton.interactable = true;
+                });
+        }
     }
 
     private void SetButtonDisabled()
     {
-        ultButton.interactable = false;
+        if (ultButton != null)
+            ultButton.interactable = false;
+
         SetCooldownDisplay(false);
 
         if (cooldownImage != null)
@@ -131,23 +152,11 @@ public class UltBehaviour : MonoBehaviour
         cooldownTextTween = null;
         cooldownFillTween = null;
     }
-    
-    private void UpdateSkillNameUI()
+
+    private void UpdateSkillNameUI(SkillData skill)
     {
         if (skillNameText == null)
             return;
-
-        SkillData skill = null;
-
-        if (fightManager != null && mecha != null)
-        {
-            FightEntity entity = fightManager.GetPlayerEntity(mecha);
-            skill = entity != null ? entity.EquippedSkill : mecha.EquippedSkill;
-        }
-        else if (mecha != null)
-        {
-            skill = mecha.EquippedSkill;
-        }
 
         if (skill != null)
         {
@@ -160,7 +169,7 @@ public class UltBehaviour : MonoBehaviour
             skillNameText.text = string.Empty;
         }
     }
-    
+
     private void SetCooldownDisplay(bool isOnCooldown)
     {
         if (cooldownText != null)
