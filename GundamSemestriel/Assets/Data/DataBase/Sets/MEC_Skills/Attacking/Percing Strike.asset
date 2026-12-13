@@ -16,11 +16,11 @@ MonoBehaviour:
   description: "A powerful strike ignoring the enemy defenses.\nPower : \nCooldown
     :"
   category: 1
-  cooldown: 15
+  cooldown: 10
   icon: {fileID: 21300000, guid: 8f1c923b44d0e894584e90fd80c8c920, type: 3}
   target: 2
   damageMode: 1
-  damageValue: 15
+  damageValue: 35
   hitCount: 1
   delayBetweenHits: 0
   canCrit: 1

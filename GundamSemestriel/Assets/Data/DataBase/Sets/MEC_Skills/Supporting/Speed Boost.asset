@@ -18,7 +18,7 @@ MonoBehaviour:
   cooldown: 20
   icon: {fileID: 21300000, guid: 3a5b528e9b87f3443b398813788d431c, type: 3}
   target: 0
-  affectedStat: 0
+  affectedStat: 3
   boostMode: 0
   boostValue: 10
   duration: 10

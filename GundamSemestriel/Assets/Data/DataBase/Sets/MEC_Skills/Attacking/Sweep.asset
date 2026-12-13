@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: Great sweep
   description: "Damages all enemies with a sweep.\nPower : \nCooldown :"
   category: 1
-  cooldown: 25
+  cooldown: 15
   icon: {fileID: 21300000, guid: ddce6bb02983c104d8b2be2a4ffffe3b, type: 3}
   target: 3
   damageMode: 1

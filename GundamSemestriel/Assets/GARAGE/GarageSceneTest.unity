@@ -5270,7 +5270,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: FIGHT
+  m_text: MISSIONS
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5297,8 +5297,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 82
-  m_fontSizeBase: 82
+  m_fontSize: 52
+  m_fontSizeBase: 52
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6082,8 +6082,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissionListUI
   mainMissionCard: {fileID: 1555536123}
-  mainMissions: []
-  farmMissions: []
+  mainMissions:
+  - {fileID: 11400000, guid: b312aa502e531444ebac962eb2fa6eee, type: 2}
+  farmMissions:
+  - {fileID: 11400000, guid: 29506b2e82d6bde469e9c7f4fba2336d, type: 2}
+  - {fileID: 11400000, guid: 8f20da6ce3a677d4ca8c0ebe1515e6c8, type: 2}
   activeFarmMissionCount: 3
   missionPrefab: {fileID: 4626374432699823032, guid: 05db923caf1d18d44b04ba139bf9f642, type: 3}
   contentContainer: {fileID: 61230830}

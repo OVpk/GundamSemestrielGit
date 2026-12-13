@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d599dc6cf81d355468948167f553ef20, type: 3}
-  m_Name: MIS_GDefensive_Spoison
+  m_Name: MIS_Nuker
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
-  missionName: 
+  missionName: 'Warining : Nuke'
   visual: {fileID: 0}
-  icon1: {fileID: 0}
+  icon1: {fileID: 21300000, guid: fdf544dec2c32bf4c85973f3d032dbad, type: 3}
   icon2: {fileID: 0}
   icon3: {fileID: 0}
   reward: 0
   waves:
   - enemies:
-    - {fileID: 11400000, guid: 6eb1696934aeb74458400e9577414a88, type: 2}
-    - {fileID: 11400000, guid: 109d2afc1943bf649bb875dbe8f1f9ad, type: 2}
+    - {fileID: 11400000, guid: 3659ebfcf2870ca4490dd31a2bee9a4b, type: 2}
+    - {fileID: 11400000, guid: 7785d98e19a5de1459c0f74afaf4f57d, type: 2}
