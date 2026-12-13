@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 007135d220817f7458abef9715851520, type: 3}
-  m_Name: Set_Tank
+  m_Name: Set_Robuste
   m_EditorClassIdentifier: Assembly-CSharp::SetData
   <SetName>k__BackingField: Set Tank
   <SetBonus>k__BackingField:
