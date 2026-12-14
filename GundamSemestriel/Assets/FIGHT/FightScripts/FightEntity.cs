@@ -91,7 +91,7 @@ public class FightEntity
         bool isCrit = Random.Range(0f, 100f) < CritRate;
         if (isCrit)
         {
-            actualDamage *= (CritDamage / 100);
+            actualDamage *= (150 / 100);
         }
         //ETHAN
         Debug.Log(amount);
