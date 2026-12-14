@@ -10,10 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 191c20112b5044148ba6f823a2915443, type: 3}
-  m_Name: Mod_Head_Tank_1
+  m_Name: RBS_Tete
   m_EditorClassIdentifier: Assembly-CSharp::ModuleData
   set: {fileID: 11400000, guid: 0aa8ee2476ebe4b4f98728d5ced38513, type: 2}
   <SubStats>k__BackingField:
   - <AdditiveType>k__BackingField: 0
     <StatValue>k__BackingField: 10
     <Stat>k__BackingField: 2
+  - <AdditiveType>k__BackingField: 0
+    <StatValue>k__BackingField: 30
+    <Stat>k__BackingField: 0
