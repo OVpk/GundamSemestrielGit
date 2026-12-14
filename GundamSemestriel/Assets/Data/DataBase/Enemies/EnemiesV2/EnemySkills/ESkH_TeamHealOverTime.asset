@@ -12,16 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4983b9bf274675e4e8aa3e5ecf40d3ec, type: 3}
   m_Name: ESkH_TeamHealOverTime
   m_EditorClassIdentifier: Assembly-CSharp::HealSkillData
-  skillName: 
+  skillName: "R\xE9parations de l'\xE9quipe"
   description: 
   category: 2
-  cooldown: 20
+  cooldown: 30
   icon: {fileID: 0}
   instantHealTarget: 1
   instantHealMode: 0
   instantHealValue: 50
   overTimeHealTarget: 0
-  overTimeHealMode: 0
-  overTimeHealValue: 0
-  tickInterval: 0
-  duration: 0
+  overTimeHealMode: 1
+  overTimeHealValue: 5
+  tickInterval: 1
+  duration: 5

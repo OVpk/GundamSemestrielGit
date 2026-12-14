@@ -19,5 +19,5 @@ MonoBehaviour:
   <CritRate>k__BackingField: 5
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 3789604395636574940, guid: 0df6c89fbdbd28b41b255d366219e4f7, type: 3}
-  equippedSkill: {fileID: 0}
+  equippedSkill: {fileID: 11400000, guid: bbc950e7f45fa6543bdb8392cf056011, type: 2}
   startSkillOnCooldown: 1
