@@ -2531,8 +2531,8 @@ MonoBehaviour:
   manualMode: 0
   missionData: {fileID: 11400000, guid: 274dc12a4a390a24689ec8ac584fb670, type: 2}
   enemySlots:
-  - {fileID: 2214414989028499365}
   - {fileID: 8375169866646291002}
+  - {fileID: 2214414989028499365}
   - {fileID: 8375169866555539800}
   targetSwitchInterval: 1
   focusIndicator: {fileID: 692545222}
