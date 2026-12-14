@@ -20,7 +20,7 @@ MonoBehaviour:
   icon: {fileID: 0}
   target: 0
   damageMode: 2
-  damageValue: 1
+  damageValue: 2
   hitCount: 4
   delayBetweenHits: 5
   canCrit: 0

@@ -12,13 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a847ed7d5a6104e9c9514d1015b3a8, type: 3}
   m_Name: Small Zorb
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  <Hp>k__BackingField: 150
-  <Attack>k__BackingField: 60
-  <Def>k__BackingField: 55
+  <Hp>k__BackingField: 90
+  <Attack>k__BackingField: 40
+  <Def>k__BackingField: 20
   <Speed>k__BackingField: 15
   <CritRate>k__BackingField: 8
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 7389805517250260710, guid: 76a40dcae6e35aa4f94093d92f41b220, type: 3}
   equippedSkill: {fileID: 0}
   startSkillOnCooldown: 1
-  reward: 0

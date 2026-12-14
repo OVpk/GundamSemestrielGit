@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d599dc6cf81d355468948167f553ef20, type: 3}
   m_Name: MIS_Nuker
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
-  missionName: 'Warining : Nuke'
+  missionName: 'Warning : Nuke'
   visual: {fileID: 0}
   icon1: {fileID: 21300000, guid: fdf544dec2c32bf4c85973f3d032dbad, type: 3}
   icon2: {fileID: 0}
@@ -20,5 +20,4 @@ MonoBehaviour:
   reward: 0
   waves:
   - enemies:
-    - {fileID: 11400000, guid: 3659ebfcf2870ca4490dd31a2bee9a4b, type: 2}
     - {fileID: 11400000, guid: 7785d98e19a5de1459c0f74afaf4f57d, type: 2}

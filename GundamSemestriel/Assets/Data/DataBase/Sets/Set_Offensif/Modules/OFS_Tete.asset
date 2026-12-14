@@ -17,3 +17,6 @@ MonoBehaviour:
   - <AdditiveType>k__BackingField: 0
     <StatValue>k__BackingField: 12
     <Stat>k__BackingField: 1
+  - <AdditiveType>k__BackingField: 0
+    <StatValue>k__BackingField: 20
+    <Stat>k__BackingField: 4
