@@ -12,12 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d599dc6cf81d355468948167f553ef20, type: 3}
   m_Name: MM_1
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
-  missionName: 
+  missionName: Main Mission 1
   visual: {fileID: 0}
   icon1: {fileID: 0}
   icon2: {fileID: 0}
   icon3: {fileID: 0}
-  reward: 0
+  reward: 100
   waves:
   - enemies:
     - {fileID: 11400000, guid: e068ad4886cf0304daddc99e7919d2fc, type: 2}
