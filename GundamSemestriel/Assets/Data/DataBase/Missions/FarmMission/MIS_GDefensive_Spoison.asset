@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d599dc6cf81d355468948167f553ef20, type: 3}
   m_Name: MIS_GDefensive_Spoison
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
-  missionName: 
+  missionName: Poison Armure
   visual: {fileID: 0}
   icon1: {fileID: 21300000, guid: 2c331382559440d4e9ecb88dfc18bac3, type: 3}
   icon2: {fileID: 21300000, guid: 314e899230100274d8929b1a8eb78922, type: 3}
