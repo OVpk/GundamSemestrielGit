@@ -241,6 +241,7 @@ public class FightManager : MonoBehaviour
 
         caster.StartSkillCooldown(slotIndex);
         skill.Execute(context);
+        Debug.Log($"[Skill Cast] {caster.Name} a lancé {skill.SkillName} (CD: {skill.Cooldown}s, Restant: {caster.RemainingSkillCooldown}s)");
         OnSkillTriggered?.Invoke(caster, skill);
 
         return true;
