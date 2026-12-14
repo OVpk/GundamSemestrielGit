@@ -2130,8 +2130,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: MISSION PRINCIPALE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb47fca726aa26a4c99813e0517ea401, type: 2}
+  m_sharedMaterial: {fileID: -842945371520908672, guid: cb47fca726aa26a4c99813e0517ea401, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2161,8 +2161,8 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 5
-  m_HorizontalAlignment: 1
+  m_fontStyle: 4
+  m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -6755,6 +6755,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MISSION_SLOT
       objectReference: {fileID: 0}
+    - target: {fileID: 8134573761194296880, guid: 05db923caf1d18d44b04ba139bf9f642, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8978,8 +8982,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 9a158b86ad458d54ebb9d632a6a16790, type: 2}
-  m_sharedMaterial: {fileID: 3677816716145386359, guid: 9a158b86ad458d54ebb9d632a6a16790, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: cb47fca726aa26a4c99813e0517ea401, type: 2}
+  m_sharedMaterial: {fileID: -842945371520908672, guid: cb47fca726aa26a4c99813e0517ea401, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9003,14 +9007,14 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 72
-  m_fontSizeBase: 72
+  m_fontSize: 100
+  m_fontSizeBase: 100
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
-  m_HorizontalAlignment: 2
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
