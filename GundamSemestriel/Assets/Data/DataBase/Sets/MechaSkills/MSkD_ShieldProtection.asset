@@ -17,7 +17,7 @@ MonoBehaviour:
     6s\nTemps de recharge : 18"
   category: 0
   cooldown: 18
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 91378eecbc897de488777cd4ffd0718b, type: 3}
   target: 0
   affectedStat: 2
   boostMode: 1

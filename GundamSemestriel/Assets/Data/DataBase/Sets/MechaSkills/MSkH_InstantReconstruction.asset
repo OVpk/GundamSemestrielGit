@@ -16,7 +16,7 @@ MonoBehaviour:
   description: "Soigne le m\xE9cha de 100 points de vie\nTemps de recharge : 18"
   category: 2
   cooldown: 18
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c00b5f406e1dc9b4a93d522b55676ced, type: 3}
   instantHealTarget: 0
   instantHealMode: 0
   instantHealValue: 100
