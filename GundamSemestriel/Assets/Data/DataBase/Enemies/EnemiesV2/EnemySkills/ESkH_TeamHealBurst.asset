@@ -15,11 +15,11 @@ MonoBehaviour:
   skillName: "R\xE9paration instantan\xE9e de l'\xE9quipe"
   description: 
   category: 2
-  cooldown: 20
+  cooldown: 10
   icon: {fileID: 0}
   instantHealTarget: 1
   instantHealMode: 0
-  instantHealValue: 50
+  instantHealValue: 20
   overTimeHealTarget: 0
   overTimeHealMode: 0
   overTimeHealValue: 0

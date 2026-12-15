@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MechaBaseData
   <Hp>k__BackingField: 150
   <Attack>k__BackingField: 60
-  <Def>k__BackingField: 20
+  <Def>k__BackingField: 30
   <Speed>k__BackingField: 25
   <CritRate>k__BackingField: 20
   <CritDamage>k__BackingField: 150

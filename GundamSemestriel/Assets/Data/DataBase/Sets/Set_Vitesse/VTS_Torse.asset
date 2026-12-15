@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b69400af3d0f100468b92cb4503b0764, type: 3}
-  m_Name: Base_Support
+  m_Name: VTS_Torse
   m_EditorClassIdentifier: Assembly-CSharp::MechaBaseData
-  <Hp>k__BackingField: 250
-  <Attack>k__BackingField: 45
-  <Def>k__BackingField: 35
-  <Speed>k__BackingField: 17
-  <CritRate>k__BackingField: 10
+  <Hp>k__BackingField: 150
+  <Attack>k__BackingField: 50
+  <Def>k__BackingField: 20
+  <Speed>k__BackingField: 40
+  <CritRate>k__BackingField: 25
   <CritDamage>k__BackingField: 140
   <Set>k__BackingField: {fileID: 11400000, guid: e073f5f694042954584e268e2ca3617d, type: 2}

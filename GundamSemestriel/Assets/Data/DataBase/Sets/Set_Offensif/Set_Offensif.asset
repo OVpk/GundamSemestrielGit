@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SetData
   <SetName>k__BackingField: Set Offensif
   <SetBonus>k__BackingField:
-  - <RequiredSetNb>k__BackingField: 2
+  - <RequiredSetNb>k__BackingField: 3
     <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 20"
     <SubStat>k__BackingField:
       <AdditiveType>k__BackingField: 0
       <StatValue>k__BackingField: 20
       <Stat>k__BackingField: 1
-  - <RequiredSetNb>k__BackingField: 3
+  - <RequiredSetNb>k__BackingField: 4
     <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 30"
     <SubStat>k__BackingField:
       <AdditiveType>k__BackingField: 0

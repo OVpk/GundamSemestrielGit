@@ -23,5 +23,5 @@ MonoBehaviour:
   damageValue: 60
   hitCount: 1
   delayBetweenHits: 0
-  canCrit: 1
+  canCrit: 0
   ignoreDefense: 0

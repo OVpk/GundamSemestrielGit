@@ -15,7 +15,7 @@ MonoBehaviour:
   skillName: "D\xE9g\xE2ts instantan\xE9s"
   description: 
   category: 1
-  cooldown: 15
+  cooldown: 8
   icon: {fileID: 0}
   target: 2
   damageMode: 1

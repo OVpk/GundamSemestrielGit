@@ -15,7 +15,7 @@ MonoBehaviour:
   set: {fileID: 11400000, guid: c25a41b1c42157d4db988f1d9bb1a105, type: 2}
   <SubStats>k__BackingField:
   - <AdditiveType>k__BackingField: 0
-    <StatValue>k__BackingField: 7
+    <StatValue>k__BackingField: 11
     <Stat>k__BackingField: 1
   - <AdditiveType>k__BackingField: 0
     <StatValue>k__BackingField: 10
