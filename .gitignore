@@ -75,3 +75,12 @@ cmake-build-*/
 
 # IntelliJ build output
 out/
+
+# Ignorer tous les dossiers temporaires FMOD Studio partout dans le dépôt
+**/.cache/
+**/.unsaved/
+**/.user/
+
+# Ignorer les banques copiées dans Unity
+**/Assets/StreamingAssets/*.bank
+**/Assets/StreamingAssets/*.bank.meta
