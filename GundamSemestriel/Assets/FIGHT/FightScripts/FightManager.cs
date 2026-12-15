@@ -12,6 +12,7 @@ public class FightManager : MonoBehaviour
     public static event Action OnFMReady; //ETHAN
     public static event Action<int> OnWaveChanged;
     public event Action<FightEntity, SkillData> OnSkillTriggered;
+    public event Action<FightEntity, float> OnAttackCooldownStarted;
 
     [Header("Mecha Joueur")]
     [SerializeField] private MechaTestProto playerMecha;
@@ -240,6 +241,7 @@ public class FightManager : MonoBehaviour
 
         caster.StartSkillCooldown(slotIndex);
         skill.Execute(context);
+        Debug.Log($"[Skill Cast] {caster.Name} a lancé {skill.SkillName} (CD: {skill.Cooldown}s, Restant: {caster.RemainingSkillCooldown}s)");
         OnSkillTriggered?.Invoke(caster, skill);
 
         return true;
@@ -380,7 +382,10 @@ public class FightManager : MonoBehaviour
     {
         while (isBattleActive && !attacker.IsDead)
         {
-            yield return new WaitForSeconds(100f / Mathf.Max(1, attacker.Speed));
+            float cooldown = 100f / Mathf.Max(1, attacker.Speed);
+            OnAttackCooldownStarted?.Invoke(attacker, cooldown);
+
+            yield return new WaitForSeconds(cooldown);
 
             if (!isBattleActive || attacker.IsDead) yield break;
 
