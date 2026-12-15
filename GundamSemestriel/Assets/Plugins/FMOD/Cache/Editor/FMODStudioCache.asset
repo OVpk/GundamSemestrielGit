@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6948206069007921652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MusicsPlaylists/Fight
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MusicsPlaylists/Fight
+  Guid:
+    Data1: -2042781217
+    Data2: 1237035212
+    Data3: -592556386
+    Data4: -933431973
+  Banks:
+  - {fileID: -164109657516052450}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 0
+--- !u!114 &-4290603236917334197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Resonance - DV-i/CurrentMusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CurrentMusicState
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3191248033
+    data2: 3370821554
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - Playing
+  - End
+  Exists: 1
 --- !u!114 &-3464737778306761802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15,10 +68,86 @@ MonoBehaviour:
   Path: FMODProject/MechaManager_FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639329438934028281
+  lastModified: 639329561327204523
   FileSizes:
   - Name: Desktop
-    Value: 766
+    Value: 1018
+  Exists: 1
+--- !u!114 &-3272474907643080588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MusicsPlaylists/GaragePlaylist/Resonance - DV-i
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MusicsPlaylists/GaragePlaylist/Resonance - DV-i
+  Guid:
+    Data1: 1157781804
+    Data2: 1209615235
+    Data3: -1072785478
+    Data4: 915975189
+  Banks:
+  - {fileID: -164109657516052450}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: -4290603236917334197}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 180062
+--- !u!114 &-802728997564804678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/MusicsPlaylists/GaragePlaylist/Binary - asc
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: event:/MusicsPlaylists/GaragePlaylist/Binary - asc
+  Guid:
+    Data1: 1714959370
+    Data2: 1275429451
+    Data3: 8093578
+    Data4: -1814034824
+  Banks:
+  - {fileID: -164109657516052450}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters:
+  - {fileID: 1074844427452370822}
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 224026
+--- !u!114 &-164109657516052450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Music.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: FMODProject/MechaManager_FMOD/Build/Desktop/Music.bank
+  Name: Music
+  StudioPath: bank:/Music
+  lastModified: 639329577188303833
+  FileSizes:
+  - Name: Desktop
+    Value: 5159552
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -35,18 +164,52 @@ MonoBehaviour:
   EditorBanks:
   - {fileID: -3464737778306761802}
   - {fileID: 1522800618514046942}
+  - {fileID: -164109657516052450}
   EditorEvents:
-  - {fileID: 7860004183157379316}
-  EditorParameters: []
+  - {fileID: -802728997564804678}
+  - {fileID: -3272474907643080588}
+  - {fileID: -6948206069007921652}
+  EditorParameters:
+  - {fileID: 9025386619099143046}
   MasterBanks:
   - {fileID: 1522800618514046942}
   StringsBanks:
   - {fileID: -3464737778306761802}
   cacheVersion: 131862
-  cacheTime: 639329438934028281
+  cacheTime: 639329577188303833
   SerializableEventsDict:
-  - key: event:/Test
+  - key: event:/MusicsPlaylists/GaragePlaylist/Binary - asc
     index: 0
+  - key: event:/MusicsPlaylists/GaragePlaylist/Resonance - DV-i
+    index: 1
+  - key: event:/MusicsPlaylists/Fight
+    index: 2
+--- !u!114 &1074844427452370822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Binary - asc/CurrentMusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CurrentMusicState
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3191248033
+    data2: 3370821554
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - Playing
+  - End
+  Exists: 1
 --- !u!114 &1522800618514046942
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -62,12 +225,12 @@ MonoBehaviour:
   Path: FMODProject/MechaManager_FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639329438934003109
+  lastModified: 639329561327179407
   FileSizes:
   - Name: Desktop
-    Value: 158656
+    Value: 1278
   Exists: 1
---- !u!114 &7860004183157379316
+--- !u!114 &9025386619099143046
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -76,21 +239,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
-  m_Name: event:/Test
-  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
-  Path: event:/Test
-  Guid:
-    Data1: -1694199459
-    Data2: 1315916084
-    Data3: -1324697924
-    Data4: -1384154130
-  Banks:
-  - {fileID: 1522800618514046942}
-  IsStream: 1
-  Is3D: 0
-  IsOneShot: 1
-  Parameters: []
-  MinDistance: 1
-  MaxDistance: 20
-  Length: 11859
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/CurrentMusicState
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CurrentMusicState
+  StudioPath: parameter:/CurrentMusicState
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 3191248033
+    data2: 3370821554
+  Type: 2
+  IsGlobal: 1
+  Labels:
+  - Playing
+  - End
+  Exists: 1

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{9cccc5c2-fc6a-428d-a0c9-9f4b39cf8a9b}">
+		<property name="name">
+			<value>CurrentMusicState</value>
+		</property>
+		<relationship name="folder">
+			<destination>{fe2b6b1a-11e9-4d6d-a3f0-f77826ab581d}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{f9b82970-fb22-424f-b927-9f0e1d85e16f}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{f9b82970-fb22-424f-b927-9f0e1d85e16f}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>2</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>Playing</value>
+			<value>End</value>
+		</property>
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

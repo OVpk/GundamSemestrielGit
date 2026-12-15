@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{b51474d5-1a00-40a2-aa11-9e542e6f70eb}">
+	<object class="AudioFile" id="{ad158d99-a2ef-425b-9131-9d6e8ac44f77}">
 		<property name="assetPath">
-			<value>Cowboy.mp3</value>
+			<value>Resonance - DV-i.mp3</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
@@ -14,7 +14,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>11.859591836734694</value>
+			<value>180.06204081632654</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{ba65b62c-c87c-4016-987f-44cef66736a6}</destination>
