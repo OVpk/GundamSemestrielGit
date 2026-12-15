@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4983b9bf274675e4e8aa3e5ecf40d3ec, type: 3}
+  m_Name: MSkH_UrgentRepair
+  m_EditorClassIdentifier: Assembly-CSharp::HealSkillData
+  skillName: "R\xE9paration Urgente"
+  description: "Soigne le m\xE9cha de 20% de sa vie\nTemps de recharge : 28"
+  category: 2
+  cooldown: 28
+  icon: {fileID: 21300000, guid: c00b5f406e1dc9b4a93d522b55676ced, type: 3}
+  instantHealTarget: 0
+  instantHealMode: 1
+  instantHealValue: 20
+  overTimeHealTarget: 0
+  overTimeHealMode: 0
+  overTimeHealValue: 0
+  tickInterval: 0
+  duration: 0

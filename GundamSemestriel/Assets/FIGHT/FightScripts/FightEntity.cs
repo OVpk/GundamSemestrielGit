@@ -76,8 +76,6 @@ public class FightEntity
 
         float rawDamage = Attack;
         Debug.Log($"[Combat] {Name} attaque {target.Name} (brut : {rawDamage})");
-
-        rawDamage *= 245;//ETHAN
         int finalDamage = Mathf.RoundToInt(rawDamage);
 
         target.TakeDamage(finalDamage);
@@ -88,15 +86,15 @@ public class FightEntity
     public void TakeDamage(int amount)
     {
         //ETHAN
-        int actualDamage = Mathf.RoundToInt(Mathf.Max(1, amount / ((6 * Def / 1) + 80) - 12.5f)); //replace /1 by /percAr
+        int actualDamage = Mathf.RoundToInt(Mathf.Max(1, (int)(amount * (100 / (114 + (3.5 * Def))))));
 
         bool isCrit = Random.Range(0f, 100f) < CritRate;
         if (isCrit)
         {
-            actualDamage *= (CritDamage / 100);
+            actualDamage *= (150 / 100);
         }
         //ETHAN
-
+        Debug.Log(amount);
         Debug.Log($"[Combat] {Name} subit {actualDamage} dégâts{(isCrit ? " (CRIT)" : "")} with {Def} def  → PV : {CurrentHp - actualDamage}/{BaseStats.Hp}"); //ETHAN
         CurrentHp = Mathf.Max(0, CurrentHp - actualDamage);
 
