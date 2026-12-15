@@ -42,7 +42,7 @@ MonoBehaviour:
   Name: CurrentMusicState
   StudioPath: 
   Min: 0
-  Max: 1
+  Max: 2
   Default: 0
   ID:
     data1: 3191248033
@@ -51,6 +51,7 @@ MonoBehaviour:
   IsGlobal: 1
   Labels:
   - Playing
+  - FadeOut
   - End
   Exists: 1
 --- !u!114 &-3464737778306761802
@@ -68,7 +69,7 @@ MonoBehaviour:
   Path: FMODProject/MechaManager_FMOD/Build/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639329561327204523
+  lastModified: 639329644097030600
   FileSizes:
   - Name: Desktop
     Value: 1018
@@ -100,7 +101,7 @@ MonoBehaviour:
   - {fileID: -4290603236917334197}
   MinDistance: 1
   MaxDistance: 20
-  Length: 180062
+  Length: 182000
 --- !u!114 &-802728997564804678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -144,10 +145,10 @@ MonoBehaviour:
   Path: FMODProject/MechaManager_FMOD/Build/Desktop/Music.bank
   Name: Music
   StudioPath: bank:/Music
-  lastModified: 639329577188303833
+  lastModified: 639329667010094815
   FileSizes:
   - Name: Desktop
-    Value: 5159552
+    Value: 5160704
   Exists: 1
 --- !u!114 &11400000
 MonoBehaviour:
@@ -176,7 +177,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -3464737778306761802}
   cacheVersion: 131862
-  cacheTime: 639329577188303833
+  cacheTime: 639329667010094815
   SerializableEventsDict:
   - key: event:/MusicsPlaylists/GaragePlaylist/Binary - asc
     index: 0
@@ -199,7 +200,7 @@ MonoBehaviour:
   Name: CurrentMusicState
   StudioPath: 
   Min: 0
-  Max: 1
+  Max: 2
   Default: 0
   ID:
     data1: 3191248033
@@ -208,6 +209,7 @@ MonoBehaviour:
   IsGlobal: 1
   Labels:
   - Playing
+  - FadeOut
   - End
   Exists: 1
 --- !u!114 &1522800618514046942
@@ -225,10 +227,10 @@ MonoBehaviour:
   Path: FMODProject/MechaManager_FMOD/Build/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639329561327179407
+  lastModified: 639329644097013762
   FileSizes:
   - Name: Desktop
-    Value: 1278
+    Value: 1288
   Exists: 1
 --- !u!114 &9025386619099143046
 MonoBehaviour:
@@ -245,7 +247,7 @@ MonoBehaviour:
   Name: CurrentMusicState
   StudioPath: parameter:/CurrentMusicState
   Min: 0
-  Max: 1
+  Max: 2
   Default: 0
   ID:
     data1: 3191248033
@@ -254,5 +256,6 @@ MonoBehaviour:
   IsGlobal: 1
   Labels:
   - Playing
+  - FadeOut
   - End
   Exists: 1
