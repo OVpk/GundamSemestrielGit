@@ -5158,8 +5158,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ScrollRect
   m_Content: {fileID: 391323520}
-  m_Horizontal: 1
-  m_Vertical: 1
+  m_Horizontal: 0
+  m_Vertical: 0
   m_MovementType: 1
   m_Elasticity: 0.1
   m_Inertia: 1
@@ -5384,7 +5384,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -378, y: 270}
+  m_AnchoredPosition: {x: -326, y: 218}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1164085861
@@ -6084,6 +6084,10 @@ MonoBehaviour:
   mainMissionCard: {fileID: 1555536123}
   mainMissions:
   - {fileID: 11400000, guid: b312aa502e531444ebac962eb2fa6eee, type: 2}
+  - {fileID: 11400000, guid: b46798436d1b6e74bb31337b2a8068bd, type: 2}
+  - {fileID: 11400000, guid: 37b58c2d5a712a64bb89dfc4729357db, type: 2}
+  - {fileID: 11400000, guid: 965e349dc2e43314b9ff71dae52e3ef5, type: 2}
+  - {fileID: 11400000, guid: afe78678035824d4e827ea6b28537fda, type: 2}
   farmMissions:
   - {fileID: 11400000, guid: 29506b2e82d6bde469e9c7f4fba2336d, type: 2}
   - {fileID: 11400000, guid: 8f20da6ce3a677d4ca8c0ebe1515e6c8, type: 2}
@@ -6812,7 +6816,8 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 2083483290106135766, guid: 05db923caf1d18d44b04ba139bf9f642, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 05db923caf1d18d44b04ba139bf9f642, type: 3}
@@ -6901,7 +6906,7 @@ MonoBehaviour:
   hidePopupOnDragStart: 1
   rootCanvas: {fileID: 723911340}
   dragGhostImage: {fileID: 909569497}
-  holdDuration: 0.3
+  holdDuration: 0.1
   dragCancelThreshold: 20
   ghostScale: 1.1
   canvasGroup: {fileID: 0}
@@ -9041,8 +9046,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9059,8 +9064,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 100
-  m_fontSizeBase: 100
+  m_fontSize: 62
+  m_fontSizeBase: 62
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -9098,7 +9103,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -373.86127, w: 0}
+  m_margin: {x: 0, y: 0, z: -373.86127, w: -76.245544}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -9364,8 +9369,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4278190080
-  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9382,8 +9387,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 64
-  m_fontSizeBase: 64
+  m_fontSize: 46
+  m_fontSizeBase: 46
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -9421,7 +9426,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -279.4296, y: -115.499146, z: -298.06085, w: -257.07257}
+  m_margin: {x: -279.4296, y: -48.786133, z: -298.06085, w: -257.07257}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
