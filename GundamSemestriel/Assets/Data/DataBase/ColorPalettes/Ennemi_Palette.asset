@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea2cfc32b888064bb15809078d8214a, type: 3}
+  m_Name: Ennemi_Palette
+  m_EditorClassIdentifier: Assembly-CSharp::ColorPaletteData
+  <colorA>k__BackingField: {r: 0.16603437, g: 0.15810785, b: 0.17924526, a: 1}
+  <colorB>k__BackingField: {r: 0.22641507, g: 0.0715557, b: 0.13220528, a: 1}
+  <colorC>k__BackingField: {r: 1, g: 0, b: 0.2196078, a: 1}
+  <colorD>k__BackingField: {r: 0.24528295, g: 0.24528295, b: 0.24528295, a: 1}
+  <colorE>k__BackingField: {r: 0.16981128, g: 0.0033955243, b: 0, a: 1}
+  <colorF>k__BackingField: {r: 0.15298823, g: 0.11868099, b: 0.19811317, a: 1}
+  <colorG>k__BackingField: {r: 0, g: 0, b: 0, a: 1}
+  <colorH>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
