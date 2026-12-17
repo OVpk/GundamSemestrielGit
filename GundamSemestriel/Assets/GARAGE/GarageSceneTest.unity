@@ -1933,7 +1933,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 388082502689468421, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
   m_PrefabInstance: {fileID: 5878230255170969987}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 711749396}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96c547375aad83c4cb5cfb262cdbbb26, type: 3}
@@ -3386,6 +3386,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44e2b300a4335574cb3ec2a7773987de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SkillSlotUI
+--- !u!1 &711749396 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1462598208761667899, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
+  m_PrefabInstance: {fileID: 5878230255170969987}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &723911337
 GameObject:
   m_ObjectHideFlags: 0
@@ -9690,6 +9695,42 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1610565414431943815, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
   m_PrefabInstance: {fileID: 5878230255170969987}
   m_PrefabAsset: {fileID: 0}
+--- !u!95 &1999066984
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711749396}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 96105cc8387b4154caa723e394779fb0, type: 3}
+  m_Controller: {fileID: 9100000, guid: aef996446d785544aad122b0fb5ef2ab, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1999066985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 711749396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d888b34963b0924da1e88259af30b9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimatorTriggerTester
+  animator: {fileID: 1999066984}
+  resetOtherTriggers: 1
 --- !u!1 &2040823129
 GameObject:
   m_ObjectHideFlags: 0
@@ -10163,7 +10204,13 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1610565414431943815, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1579394729}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1462598208761667899, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1999066984}
+    - targetCorrespondingSourceObject: {fileID: 1462598208761667899, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1999066985}
   m_SourcePrefab: {fileID: 100100000, guid: e868f6fd03213fa4a95ffd130276cd84, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
