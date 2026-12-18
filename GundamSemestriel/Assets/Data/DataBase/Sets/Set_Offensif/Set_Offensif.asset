@@ -15,16 +15,16 @@ MonoBehaviour:
   <SetName>k__BackingField: Set Offensif
   <SetBonus>k__BackingField:
   - <RequiredSetNb>k__BackingField: 3
-    <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 20"
+    <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 10%"
     <SubStat>k__BackingField:
-      <AdditiveType>k__BackingField: 0
-      <StatValue>k__BackingField: 20
+      <AdditiveType>k__BackingField: 1
+      <StatValue>k__BackingField: 10
       <Stat>k__BackingField: 1
   - <RequiredSetNb>k__BackingField: 4
-    <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 30"
+    <Description>k__BackingField: "Augmente l'attaque du m\xE9cha de 15%"
     <SubStat>k__BackingField:
-      <AdditiveType>k__BackingField: 0
-      <StatValue>k__BackingField: 30
+      <AdditiveType>k__BackingField: 1
+      <StatValue>k__BackingField: 15
       <Stat>k__BackingField: 1
   headPrefab: {fileID: 7789278013373752356, guid: 645804bc2c5504345b84771e5a6f1cde, type: 3}
   torsoPrefab: {fileID: 9061207591972356665, guid: 8211368b57b5dbd4c93d0fe64df2b6e9, type: 3}

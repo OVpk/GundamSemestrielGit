@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04a847ed7d5a6104e9c9514d1015b3a8, type: 3}
   m_Name: Offensive Zorb
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
-  <Hp>k__BackingField: 140
-  <Attack>k__BackingField: 60
-  <Def>k__BackingField: 20
-  <Speed>k__BackingField: 15
-  <CritRate>k__BackingField: 15
+  <Hp>k__BackingField: 190
+  <Attack>k__BackingField: 40
+  <Def>k__BackingField: 30
+  <Speed>k__BackingField: 30
+  <CritRate>k__BackingField: 5
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 7389805517250260710, guid: 4d42df3b550a30341ba53a0d9e12df95, type: 3}
   equippedSkill: {fileID: 11400000, guid: 357a0bb9e3176d74f98dc8d93f000f9d, type: 2}

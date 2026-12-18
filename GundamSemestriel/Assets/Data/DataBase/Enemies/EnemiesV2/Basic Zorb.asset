@@ -16,7 +16,7 @@ MonoBehaviour:
   <Attack>k__BackingField: 30
   <Def>k__BackingField: 35
   <Speed>k__BackingField: 30
-  <CritRate>k__BackingField: 8
+  <CritRate>k__BackingField: 0
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 7389805517250260710, guid: 76a40dcae6e35aa4f94093d92f41b220, type: 3}
   equippedSkill: {fileID: 0}

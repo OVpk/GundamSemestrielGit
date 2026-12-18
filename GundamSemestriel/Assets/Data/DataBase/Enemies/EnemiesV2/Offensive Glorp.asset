@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Offensive Glorp
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   <Hp>k__BackingField: 140
-  <Attack>k__BackingField: 50
+  <Attack>k__BackingField: 40
   <Def>k__BackingField: 20
-  <Speed>k__BackingField: 30
-  <CritRate>k__BackingField: 20
+  <Speed>k__BackingField: 35
+  <CritRate>k__BackingField: 10
   <CritDamage>k__BackingField: 150
   visualPrefab: {fileID: 3789604395636574940, guid: d76ce989bb7541d4ea1a8e384b73299e, type: 3}
-  equippedSkill: {fileID: 11400000, guid: 04cd4d1b22497fb49bbdd54be3c8d347, type: 2}
+  equippedSkill: {fileID: 11400000, guid: 357a0bb9e3176d74f98dc8d93f000f9d, type: 2}
   startSkillOnCooldown: 1

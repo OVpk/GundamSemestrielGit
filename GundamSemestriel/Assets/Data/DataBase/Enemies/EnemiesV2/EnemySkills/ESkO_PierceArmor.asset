@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed2f849d137a9c54a82e27d814e67801, type: 3}
-  m_Name: ESkO_BigBurst
+  m_Name: ESkO_PierceArmor
   m_EditorClassIdentifier: Assembly-CSharp::DPSSkillData
-  skillName: "Gros d\xE9g\xE2ts instantan\xE9s"
+  skillName: "D\xE9g\xE2ts Perce Armure"
   description: 
   category: 1
-  cooldown: 30
+  cooldown: 10
   icon: {fileID: 0}
   target: 2
   damageMode: 1
-  damageValue: 250
+  damageValue: 100
   hitCount: 1
   delayBetweenHits: 0
   canCrit: 1
-  ignoreDefense: 0
+  ignoreDefense: 1
