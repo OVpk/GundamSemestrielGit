@@ -141,5 +141,13 @@ private MissionData DrawRandomAvailableFarmMission()
 }
 
 #endregion
-    
+
+public bool custoCheckedOneTime = false;
+
+public bool areSkillsUnlocked = false;
+public bool skillsCheckedOneTime = false;
+
+public bool arePalettesUnlocked = false;
+public bool palettesCheckedOneTime = false;
+
 }

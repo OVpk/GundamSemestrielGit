@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionName: Mission Difficile
   visual: {fileID: 21300000, guid: b84d1d70488c1634f9ab148ff6c3d571, type: 3}
-  icon1: {fileID: 21300000, guid: fdf544dec2c32bf4c85973f3d032dbad, type: 3}
+  icon1Data:
+    sprite: {fileID: 21300000, guid: fdf544dec2c32bf4c85973f3d032dbad, type: 3}
+    description: OUI BAH VOILA LES DMG Y BURST
+  icon2Data:
+    sprite: {fileID: 0}
+    description: 
+  icon3Data:
+    sprite: {fileID: 0}
+    description: 
+  icon1: {fileID: 0}
   icon2: {fileID: 0}
   icon3: {fileID: 0}
   reward: 0
@@ -27,3 +36,5 @@ MonoBehaviour:
   - enemies:
     - {fileID: 11400000, guid: d2b6c7ab6f2535b4e8075d8d2bce1a4e, type: 2}
     - {fileID: 11400000, guid: d2b6c7ab6f2535b4e8075d8d2bce1a4e, type: 2}
+  mustUnlockSkillMenu: 0
+  mustUnlockPaletteMenu: 0

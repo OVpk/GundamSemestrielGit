@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cea2cfc32b888064bb15809078d8214a, type: 3}
   m_Name: Copyright_Eva2_Palette
   m_EditorClassIdentifier: Assembly-CSharp::ColorPaletteData
+  <sprite>k__BackingField: {fileID: 21300000, guid: 314e899230100274d8929b1a8eb78922, type: 3}
   <colorA>k__BackingField: {r: 0.6627451, g: 0.46274507, b: 0.7843138, a: 1}
   <colorB>k__BackingField: {r: 0.30574796, g: 0.27394086, b: 0.3396226, a: 1}
   <colorC>k__BackingField: {r: 0.64705884, g: 0.8509805, b: 0.36470586, a: 1}

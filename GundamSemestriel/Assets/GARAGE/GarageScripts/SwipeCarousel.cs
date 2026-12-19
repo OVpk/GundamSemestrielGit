@@ -261,4 +261,24 @@ public class SwipeCarousel : MonoBehaviour, IPointerDownHandler, IBeginDragHandl
             Destroy(child.gameObject);
         }
     }
+    
+    public void SwipeRight()
+    {
+        if (!CanSwipe()) return;
+        SwipeNext();
+    }
+
+    public void SwipeLeft()
+    {
+        if (!CanSwipe()) return;
+        SwipePrev();
+    }
+
+    private bool CanSwipe()
+    {
+        return !isAnimating
+               && prefabs != null
+               && prefabs.Count > 1
+               && currentCenter != null;
+    }
 }

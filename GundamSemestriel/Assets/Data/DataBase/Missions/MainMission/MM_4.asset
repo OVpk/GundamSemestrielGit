@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MissionData
   missionName: Mission Principale 4
   visual: {fileID: 21300000, guid: 46302e2125d0ce1448ce7c773aa201ce, type: 3}
-  icon1: {fileID: 21300000, guid: 314e899230100274d8929b1a8eb78922, type: 3}
+  icon1Data:
+    sprite: {fileID: 21300000, guid: 314e899230100274d8929b1a8eb78922, type: 3}
+    description: 
+  icon2Data:
+    sprite: {fileID: 0}
+    description: 
+  icon3Data:
+    sprite: {fileID: 0}
+    description: 
+  icon1: {fileID: 0}
   icon2: {fileID: 0}
   icon3: {fileID: 0}
   reward: 0
@@ -26,3 +35,5 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 9fded3571a8bc73458234968107a6d75, type: 2}
     - {fileID: 11400000, guid: 095a8ebd774e55a4d975f4ebf40ccd37, type: 2}
     - {fileID: 11400000, guid: e5c7f7f0b407bab42865b2b76f5217d3, type: 2}
+  mustUnlockSkillMenu: 0
+  mustUnlockPaletteMenu: 0

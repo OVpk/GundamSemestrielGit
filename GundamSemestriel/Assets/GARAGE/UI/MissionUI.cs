@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 public class MissionUI : MonoBehaviour
 {
     public event Action<MissionData> OnClicked;
+    public event Action<MissionIconData> OnIconClicked;
 
     [Header("Data")]
     [SerializeField] private MissionData missionData;
@@ -16,8 +18,11 @@ public class MissionUI : MonoBehaviour
     [SerializeField] private TMP_Text titleText;
     [SerializeField] private Image missionVisualImage;
     [SerializeField] private Image icon1Image;
+    [SerializeField] private Button icon1Button;
     [SerializeField] private Image icon2Image;
+    [SerializeField] private Button icon2Button;
     [SerializeField] private Image icon3Image;
+    [SerializeField] private Button icon3Button;
     [SerializeField] private TMP_Text rewardText;
 
     [Header("Visuel Mission Terminée")]
@@ -33,6 +38,7 @@ public class MissionUI : MonoBehaviour
     private readonly List<Graphic> cachedGraphics = new();
     private readonly List<Color> cachedOriginalColors = new();
     private bool graphicsCached;
+    private bool iconButtonsBound;
 
     private void Awake()
     {
@@ -42,6 +48,7 @@ public class MissionUI : MonoBehaviour
         if (selectButton != null)
             selectButton.onClick.AddListener(HandleButtonClicked);
 
+        EnsureIconButtonsBound();
         EnsureGraphicsCached();
     }
 
@@ -57,10 +64,20 @@ public class MissionUI : MonoBehaviour
     {
         if (selectButton != null)
             selectButton.onClick.RemoveListener(HandleButtonClicked);
+
+        if (icon1Button != null)
+            icon1Button.onClick.RemoveListener(HandleIcon1Clicked);
+
+        if (icon2Button != null)
+            icon2Button.onClick.RemoveListener(HandleIcon2Clicked);
+
+        if (icon3Button != null)
+            icon3Button.onClick.RemoveListener(HandleIcon3Clicked);
     }
 
     public void LoadMission(MissionData data, bool isCompleted = false, bool allowReplay = true)
     {
+        EnsureIconButtonsBound();
         missionData = data;
 
         if (data == null)
@@ -78,14 +95,37 @@ public class MissionUI : MonoBehaviour
             missionVisualImage.enabled = data.Visual != null;
         }
 
-        SetIcon(icon1Image, data.Icon1);
-        SetIcon(icon2Image, data.Icon2);
-        SetIcon(icon3Image, data.Icon3);
+        SetIcon(icon1Image, icon1Button, data.Icon1);
+        SetIcon(icon2Image, icon2Button, data.Icon2);
+        SetIcon(icon3Image, icon3Button, data.Icon3);
 
         if (rewardText != null)
             rewardText.text = string.Format(rewardFormat, data.Reward);
 
         ApplyCompletedVisual(isCompleted, allowReplay);
+    }
+
+    private void EnsureIconButtonsBound()
+    {
+        if (iconButtonsBound) return;
+
+        BindIconButton(ref icon1Image, ref icon1Button, HandleIcon1Clicked);
+        BindIconButton(ref icon2Image, ref icon2Button, HandleIcon2Clicked);
+        BindIconButton(ref icon3Image, ref icon3Button, HandleIcon3Clicked);
+
+        iconButtonsBound = true;
+    }
+
+    private static void BindIconButton(ref Image targetImage, ref Button targetButton, UnityAction callback)
+    {
+        if (targetButton == null && targetImage != null)
+            targetButton = targetImage.GetComponent<Button>();
+
+        if (targetImage == null && targetButton != null)
+            targetImage = targetButton.image != null ? targetButton.image : targetButton.GetComponent<Image>();
+
+        if (targetButton != null)
+            targetButton.onClick.AddListener(callback);
     }
 
     private void EnsureGraphicsCached()
@@ -146,14 +186,42 @@ public class MissionUI : MonoBehaviour
             OnClicked?.Invoke(missionData);
     }
 
-    private void SetIcon(Image targetImage, Sprite sprite)
+    private void HandleIcon1Clicked()
     {
-        if (targetImage == null) return;
+        if (missionData != null)
+            EmitIconClick(missionData.Icon1);
+    }
 
-        bool hasSprite = sprite != null;
-        targetImage.gameObject.SetActive(hasSprite);
+    private void HandleIcon2Clicked()
+    {
+        if (missionData != null)
+            EmitIconClick(missionData.Icon2);
+    }
 
-        if (hasSprite)
-            targetImage.sprite = sprite;
+    private void HandleIcon3Clicked()
+    {
+        if (missionData != null)
+            EmitIconClick(missionData.Icon3);
+    }
+
+    private void EmitIconClick(MissionIconData iconData)
+    {
+        if (!iconData.HasSprite) return;
+        OnIconClicked?.Invoke(iconData);
+    }
+
+    private static void SetIcon(Image targetImage, Button targetButton, MissionIconData iconData)
+    {
+        if (targetImage == null && targetButton == null) return;
+
+        bool hasSprite = iconData.HasSprite;
+        GameObject rootObject = targetButton != null ? targetButton.gameObject : targetImage.gameObject;
+        rootObject.SetActive(hasSprite);
+
+        if (targetImage != null)
+        {
+            targetImage.sprite = iconData.Sprite;
+            targetImage.enabled = hasSprite;
+        }
     }
 }
