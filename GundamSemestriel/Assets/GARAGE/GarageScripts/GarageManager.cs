@@ -10,6 +10,7 @@ public class GarageManager : MonoBehaviour
     {
         MainMenu,
         MissionSelection,
+        GachaMenu,
         BodyPartSelection,
         SetSelection,
         ItemSelection,
@@ -33,7 +34,9 @@ public class GarageManager : MonoBehaviour
     public RectTransform topButtonsContainer;
     public RectTransform bottomButtonsContainer;
     public GameObject enterCustomizationButton;
+    public Button openGachaButton;
     public MissionListUI missionListMenu;
+    public GachaBannerListUI gachaBannerListMenu;
     public float uiSlideMargin = 120f;
     public float uiSlideDuration = 0.35f;
 
@@ -72,7 +75,7 @@ public class GarageManager : MonoBehaviour
     public Transform leftLegAnchor;
     public Transform rightLegAnchor;
 
-    [Header("LOCKERS")] 
+    [Header("LOCKERS")]
     public ButtonLocker SkillsLocker;
     public ButtonLocker MainCustoNotifLock;
     public ButtonLocker PaletteLockerrr;
@@ -113,12 +116,20 @@ public class GarageManager : MonoBehaviour
             infoButtonShownPos = infoButtonContainer.anchoredPosition;
             HideInfoButtonImmediate();
         }
-        
+
         if (missionListMenu != null)
         {
             missionListMenu.OnMissionSelected += HandleMissionSelected;
             missionListMenu.HideImmediate();
         }
+
+        if (gachaBannerListMenu != null)
+        {
+            gachaBannerListMenu.OnRewardPulled += HandleGachaRewardPulled;
+            gachaBannerListMenu.HideImmediate();
+        }
+
+        SetGachaButtonInteractable(true);
 
         CacheInitialMechaTransform();
 
@@ -163,7 +174,7 @@ public class GarageManager : MonoBehaviour
                 mainMenuCameraAnchor.rotation
             );
         }
-        
+
         if (paletteMenu != null)
         {
             paletteMenu.OnPaletteSelected += HandlePaletteSelected;
@@ -182,7 +193,7 @@ public class GarageManager : MonoBehaviour
 
         if (SkillsLocker != null)
         {
-            if (GlobalRuntimeDatas.Instance.areSkillsUnlocked) 
+            if (GlobalRuntimeDatas.Instance.areSkillsUnlocked)
                 SkillsLocker.Unlock(!GlobalRuntimeDatas.Instance.skillsCheckedOneTime);
             else
                 SkillsLocker.Lock();
@@ -205,8 +216,6 @@ public class GarageManager : MonoBehaviour
             MainCustoNotifLock.Unlock(!GlobalRuntimeDatas.Instance.custoCheckedOneTime);
             MainCustoNotifLock.OnNotificationDismissed += () => GlobalRuntimeDatas.Instance.custoCheckedOneTime = true;
         }
-        
-        
 
         currentStep = GarageStep.MainMenu;
     }
@@ -224,10 +233,13 @@ public class GarageManager : MonoBehaviour
             itemCarousel.OnItemClicked -= HandleItemClicked;
             itemCarousel.OnIndexChanged -= HandleItemFocused;
         }
-        
+
         if (missionListMenu != null)
             missionListMenu.OnMissionSelected -= HandleMissionSelected;
-        
+
+        if (gachaBannerListMenu != null)
+            gachaBannerListMenu.OnRewardPulled -= HandleGachaRewardPulled;
+
         if (paletteMenu != null)
             paletteMenu.OnPaletteSelected -= HandlePaletteSelected;
 
@@ -278,7 +290,7 @@ public class GarageManager : MonoBehaviour
         to.EquipPart(MechaPartType.BrasDroit, from.GetEquippedPart(MechaPartType.BrasDroit));
         to.EquipPart(MechaPartType.JambeGauche, from.GetEquippedPart(MechaPartType.JambeGauche));
         to.EquipPart(MechaPartType.JambeDroite, from.GetEquippedPart(MechaPartType.JambeDroite));
-        
+
         to.ApplyColorPalette(from.EquippedPalette);
     }
 
@@ -287,14 +299,16 @@ public class GarageManager : MonoBehaviour
         SaveMechaToData();
         SceneManager.LoadScene("Fight");
     }
-    
+
     public void OpenMissionSelection()
     {
         if (currentStep != GarageStep.MainMenu) return;
 
         currentStep = GarageStep.MissionSelection;
 
+        SetGachaButtonInteractable(false);
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(false);
+        if (gachaBannerListMenu != null) gachaBannerListMenu.HideImmediate();
         SetBodyPartUIVisible(false);
         if (skillEquipMenu != null) skillEquipMenu.HideImmediate();
         if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
@@ -317,18 +331,55 @@ public class GarageManager : MonoBehaviour
         GoBattle();
     }
 
+    public void OpenGachaMenu()
+    {
+        if (currentStep != GarageStep.MainMenu) return;
+
+        currentStep = GarageStep.GachaMenu;
+
+        SetGachaButtonInteractable(false);
+        if (enterCustomizationButton != null) enterCustomizationButton.SetActive(false);
+        if (missionListMenu != null) missionListMenu.HideImmediate();
+        SetBodyPartUIVisible(false);
+        if (skillEquipMenu != null) skillEquipMenu.HideImmediate();
+        if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
+        if (backButton != null) backButton.SetActive(true);
+
+        SlideMainMenuUI(show: false);
+        UpdateInfoButtonVisibility();
+        FadeOverlayTo(maxAlpha);
+
+        if (gachaBannerListMenu != null) gachaBannerListMenu.Show();
+    }
+
+    private void HandleGachaRewardPulled(GachaBannerData banner, GachaRewardEntry reward)
+    {
+        if (reward.Reward is ColorPaletteData && paletteMenu != null && inventory != null)
+        {
+            paletteMenu.Populate(inventory.palettes);
+        }
+    }
+
+    private void SetGachaButtonInteractable(bool interactable)
+    {
+        if (openGachaButton != null)
+            openGachaButton.interactable = interactable;
+    }
+
     public void OpenCustomization()
     {
-        if (mecha == null) return;
+        if (mecha == null || currentStep != GarageStep.MainMenu) return;
 
         currentStep = GarageStep.BodyPartSelection;
 
+        SetGachaButtonInteractable(false);
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(false);
         if (skillEquipMenu != null) skillEquipMenu.HideImmediate();
         SetBodyPartUIVisible(true);
         if (backButton != null) backButton.SetActive(true);
-        
+
         if (missionListMenu != null) missionListMenu.HideImmediate();
+        if (gachaBannerListMenu != null) gachaBannerListMenu.HideImmediate();
 
         SlideMainMenuUI(show: false);
         UpdateInfoButtonVisibility();
@@ -362,8 +413,10 @@ public class GarageManager : MonoBehaviour
         if (backButton != null) backButton.SetActive(false);
         if (mechaStatsPopup != null && mechaStatsPopup.IsOpen) mechaStatsPopup.Close();
         if (enterCustomizationButton != null) enterCustomizationButton.SetActive(true);
-        
+        SetGachaButtonInteractable(true);
+
         if (missionListMenu != null) missionListMenu.Hide();
+        if (gachaBannerListMenu != null) gachaBannerListMenu.Hide();
         FadeOverlayTo(0f);
 
         SlideMainMenuUI(show: true);
@@ -636,10 +689,8 @@ public class GarageManager : MonoBehaviour
                 break;
 
             case GarageStep.BodyPartSelection:
-                ReturnToMainMenu();
-                break;
-            
             case GarageStep.MissionSelection:
+            case GarageStep.GachaMenu:
                 ReturnToMainMenu();
                 break;
         }

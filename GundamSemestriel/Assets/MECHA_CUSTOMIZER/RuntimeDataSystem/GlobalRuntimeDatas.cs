@@ -150,4 +150,50 @@ public bool skillsCheckedOneTime = false;
 public bool arePalettesUnlocked = false;
 public bool palettesCheckedOneTime = false;
 
+#region Currency
+
+public event Action<int> OnCurrencyChanged;
+
+[Header("Monnaie")]
+[SerializeField, Min(0)] private int currency = 0;
+
+public int Currency => currency;
+
+public bool CanAfford(int amount)
+{
+    return amount <= 0 || currency >= amount;
+}
+
+public void AddCurrency(int amount)
+{
+    if (amount <= 0) return;
+
+    currency += amount;
+    OnCurrencyChanged?.Invoke(currency);
+}
+
+public bool TrySpendCurrency(int amount)
+{
+    if (amount < 0 || currency < amount)
+        return false;
+
+    if (amount == 0)
+        return true;
+
+    currency -= amount;
+    OnCurrencyChanged?.Invoke(currency);
+    return true;
+}
+
+public void SetCurrency(int amount)
+{
+    int clamped = Mathf.Max(0, amount);
+    if (currency == clamped) return;
+
+    currency = clamped;
+    OnCurrencyChanged?.Invoke(currency);
+}
+
+#endregion
+
 }

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 950c8c196cc2c9a40b65d6539ee59a70, type: 3}
+  m_Name: BANERTEST
+  m_EditorClassIdentifier: Assembly-CSharp::GachaBannerData
+  title: baniere
+  backgroundSprite: {fileID: 0}
+  bannerImage: {fileID: 0}
+  pullPrice: 100
+  infoDescription: super baniere blablabla
+  infoIcon: {fileID: 0}
+  rewards:
+  - reward: {fileID: 11400000, guid: fb7f158ae3a1cf443beb8bb6c81e4d38, type: 2}
+    modulePartType: 0
+  - reward: {fileID: 11400000, guid: ba350187bf7fd3949a230407f89ad766, type: 2}
+    modulePartType: 2
+  - reward: {fileID: 11400000, guid: d991ccaa3cf49bc44b3d831fdbe525dd, type: 2}
+    modulePartType: 0
