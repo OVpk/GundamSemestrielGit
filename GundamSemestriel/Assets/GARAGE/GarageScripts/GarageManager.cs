@@ -41,7 +41,6 @@ public class GarageManager : MonoBehaviour
     public GameObject uiBodyPart;
     public GameObject skillButton;
     public SkillEquipMenuUI skillEquipMenu;
-    public PaletteMenuUI paletteMenu;
     public GameObject backButton;
     public RectTransform infoButtonContainer;
 
@@ -71,11 +70,6 @@ public class GarageManager : MonoBehaviour
     public Transform rightArmAnchor;
     public Transform leftLegAnchor;
     public Transform rightLegAnchor;
-
-    [Header("LOCKERS")] 
-    public ButtonLocker SkillsLocker;
-    public ButtonLocker MainCustoNotifLock;
-    public ButtonLocker PaletteLockerrr;
 
     private GarageStep currentStep = GarageStep.MainMenu;
     private MechaPartType currentPartType;
@@ -163,50 +157,6 @@ public class GarageManager : MonoBehaviour
                 mainMenuCameraAnchor.rotation
             );
         }
-        
-        if (paletteMenu != null)
-        {
-            paletteMenu.OnPaletteSelected += HandlePaletteSelected;
-            if (inventory != null)
-                paletteMenu.Populate(inventory.palettes);
-            paletteMenu.HideImmediate();
-        }
-
-        if (infoButtonContainer != null)
-        {
-            foreach (Button btn in infoButtonContainer.GetComponentsInChildren<Button>(true))
-            {
-                btn.onClick.AddListener(HandleOtherMenuButtonClicked);
-            }
-        }
-
-        if (SkillsLocker != null)
-        {
-            if (GlobalRuntimeDatas.Instance.areSkillsUnlocked) 
-                SkillsLocker.Unlock(!GlobalRuntimeDatas.Instance.skillsCheckedOneTime);
-            else
-                SkillsLocker.Lock();
-
-            SkillsLocker.OnNotificationDismissed += () => GlobalRuntimeDatas.Instance.skillsCheckedOneTime = true;
-        }
-
-        if (PaletteLockerrr != null)
-        {
-            if (GlobalRuntimeDatas.Instance.arePalettesUnlocked)
-                PaletteLockerrr.Unlock(!GlobalRuntimeDatas.Instance.palettesCheckedOneTime);
-            else
-                PaletteLockerrr.Lock();
-
-            PaletteLockerrr.OnNotificationDismissed += () => GlobalRuntimeDatas.Instance.palettesCheckedOneTime = true;
-        }
-
-        if (MainCustoNotifLock != null)
-        {
-            MainCustoNotifLock.Unlock(!GlobalRuntimeDatas.Instance.custoCheckedOneTime);
-            MainCustoNotifLock.OnNotificationDismissed += () => GlobalRuntimeDatas.Instance.custoCheckedOneTime = true;
-        }
-        
-        
 
         currentStep = GarageStep.MainMenu;
     }
@@ -227,17 +177,6 @@ public class GarageManager : MonoBehaviour
         
         if (missionListMenu != null)
             missionListMenu.OnMissionSelected -= HandleMissionSelected;
-        
-        if (paletteMenu != null)
-            paletteMenu.OnPaletteSelected -= HandlePaletteSelected;
-
-        if (infoButtonContainer != null)
-        {
-            foreach (Button btn in infoButtonContainer.GetComponentsInChildren<Button>(true))
-            {
-                btn.onClick.RemoveListener(HandleOtherMenuButtonClicked);
-            }
-        }
     }
 
     private void CacheInitialMechaTransform()
@@ -278,8 +217,6 @@ public class GarageManager : MonoBehaviour
         to.EquipPart(MechaPartType.BrasDroit, from.GetEquippedPart(MechaPartType.BrasDroit));
         to.EquipPart(MechaPartType.JambeGauche, from.GetEquippedPart(MechaPartType.JambeGauche));
         to.EquipPart(MechaPartType.JambeDroite, from.GetEquippedPart(MechaPartType.JambeDroite));
-        
-        to.ApplyColorPalette(from.EquippedPalette);
     }
 
     public void GoBattle()
@@ -649,23 +586,7 @@ public class GarageManager : MonoBehaviour
 
     private void UpdateInfoButtonVisibility()
     {
-        bool show = ShouldShowInfoButton();
-        SlideInfoButton(show);
-
-        if (paletteMenu != null)
-            paletteMenu.SetMenuVisible(show);
-    }
-
-    private void HandlePaletteSelected(ColorPaletteData selectedPalette)
-    {
-        if (mecha != null)
-            mecha.ApplyColorPalette(selectedPalette);
-    }
-
-    private void HandleOtherMenuButtonClicked()
-    {
-        if (paletteMenu != null)
-            paletteMenu.Collapse();
+        SlideInfoButton(ShouldShowInfoButton());
     }
 
     private Vector2 GetInfoButtonHiddenPos()
