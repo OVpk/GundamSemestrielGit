@@ -247,4 +247,28 @@ public class MechaTestProto : MonoBehaviour
                   $"CritRate : {runtimeData.CritRate}\n" +
                   $"CritDamage : {runtimeData.CritDamage}");
     }
+    
+    
+    [Header("Palette")]
+    [SerializeField] private ColorPaletteData equippedPalette;
+
+    public ColorPaletteData EquippedPalette => equippedPalette;
+
+    private void Start()
+    {
+        if (equippedPalette != null)
+        {
+            ApplyColorPalette(equippedPalette);
+        }
+    }
+
+    public void ApplyColorPalette(ColorPaletteData palette)
+    {
+        equippedPalette = palette;
+
+        if (visualAssembler != null)
+        {
+            visualAssembler.ApplyColorPalette(palette);
+        }
+    }
 }

@@ -12,25 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64a787ba85ea47144b4a5e11334a34de, type: 3}
   m_Name: InventoryTest1
   m_EditorClassIdentifier: Assembly-CSharp::MechaInventory
-  torses:
+  initialTorses:
   - {fileID: 11400000, guid: d991ccaa3cf49bc44b3d831fdbe525dd, type: 2}
   - {fileID: 11400000, guid: 9814afdbf1c52ed4887e154c52d0797d, type: 2}
-  tetes:
+  initialTetes:
   - {fileID: 11400000, guid: e3a0cfdbe4bd91e4cac35480a7b17b31, type: 2}
   - {fileID: 11400000, guid: f58ed281f263ed34c90bb1660332d774, type: 2}
-  brasGauches:
+  initialBrasGauches:
   - {fileID: 11400000, guid: c453d4dc0de84bd4fb220e5eeabdfdd0, type: 2}
   - {fileID: 11400000, guid: 78af26d741832404bbdb058338843194, type: 2}
-  brasDroits:
+  initialBrasDroits:
   - {fileID: 11400000, guid: 872cf7e11409fca4db7f0805c7b875aa, type: 2}
   - {fileID: 11400000, guid: fe0fb2f5e99d447419edc698aa4932c6, type: 2}
-  jambesGauches:
+  initialJambesGauches:
   - {fileID: 11400000, guid: dd13247dea8e6bb4a9848a9abd2fcd0a, type: 2}
   - {fileID: 11400000, guid: d6e309c93ef594d4f863c0d6c7b53a3a, type: 2}
-  jambesDroites:
+  initialJambesDroites:
   - {fileID: 11400000, guid: ea789ee556e0bbc40a960c5303320076, type: 2}
   - {fileID: 11400000, guid: 88e90c21dff32ac488bdde6e59248967, type: 2}
-  skills:
+  initialSkills:
   - {fileID: 11400000, guid: 5eb36dc3ac15c9a41828a7218f2d1b71, type: 2}
   - {fileID: 11400000, guid: de81c7d39487d874494501db88011618, type: 2}
   - {fileID: 11400000, guid: 151f5feb1ec61cc40a8cbf7dd1064f36, type: 2}
@@ -39,3 +39,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5ba0c728026427a4bbc09e34c3144805, type: 2}
   - {fileID: 11400000, guid: 792fe7414be1b744c88495b6207afbae, type: 2}
   - {fileID: 11400000, guid: 40d1c31a23b214041b9e3c455b023660, type: 2}
+  initialPalettes:
+  - {fileID: 11400000, guid: fb7f158ae3a1cf443beb8bb6c81e4d38, type: 2}
+  - {fileID: 11400000, guid: 9b6a4b872e84bbc4486aa71239ac8174, type: 2}
+  - {fileID: 11400000, guid: 0089dfc6126f3b4439d48f951b2066e1, type: 2}

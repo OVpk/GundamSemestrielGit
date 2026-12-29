@@ -24,6 +24,9 @@ public class MissionListUI : MonoBehaviour
     [SerializeField] private ScrollRect scrollRect;
     [SerializeField] private bool allowReplayCompletedMissions = true;
 
+    [Header("Popup Info Icône")]
+    [SerializeField] private PopupController popupController;
+
     [Header("Fade")]
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private float fadeDuration = 0.25f;
@@ -48,13 +51,17 @@ public class MissionListUI : MonoBehaviour
         if (mainMissionCard != null && isMainCardSubscribed)
         {
             mainMissionCard.OnClicked -= HandleCardClicked;
+            mainMissionCard.OnIconClicked -= HandleIconClicked;
             isMainCardSubscribed = false;
         }
 
         for (int i = 0; i < spawnedCards.Count; i++)
         {
             if (spawnedCards[i] != null)
+            {
                 spawnedCards[i].OnClicked -= HandleCardClicked;
+                spawnedCards[i].OnIconClicked -= HandleIconClicked;
+            }
         }
     }
 
@@ -74,6 +81,7 @@ public class MissionListUI : MonoBehaviour
         if (mainMissionCard == null || isMainCardSubscribed) return;
 
         mainMissionCard.OnClicked += HandleCardClicked;
+        mainMissionCard.OnIconClicked += HandleIconClicked;
         isMainCardSubscribed = true;
     }
 
@@ -207,6 +215,7 @@ public class MissionListUI : MonoBehaviour
         {
             MissionUI card = Instantiate(missionPrefab, contentContainer);
             card.OnClicked += HandleCardClicked;
+            card.OnIconClicked += HandleIconClicked;
             spawnedCards.Add(card);
         }
 
@@ -251,5 +260,16 @@ public class MissionListUI : MonoBehaviour
     private void HandleCardClicked(MissionData mission)
     {
         OnMissionSelected?.Invoke(mission);
+    }
+
+    private void HandleIconClicked(MissionIconData iconData)
+    {
+        if (popupController == null)
+        {
+            Debug.LogWarning($"[{nameof(MissionListUI)}] PopupController non assigné sur {gameObject.name}.", this);
+            return;
+        }
+
+        popupController.ShowPopup(iconData.Description, iconData.Sprite);
     }
 }

@@ -16,9 +16,13 @@ public class SwipeHintUI : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.25f;
     [SerializeField] private float arrowFadeDuration = 0.15f;
 
+    private bool isCanvasFullyVisible;
+
     private void Awake()
     {
         EnsureCanvasGroup();
+        isCanvasFullyVisible = gameObject.activeInHierarchy && canvasGroup != null && canvasGroup.alpha >= 0.999f;
+        RefreshInteractivity();
     }
 
     private void OnDestroy()
@@ -32,12 +36,38 @@ public class SwipeHintUI : MonoBehaviour
     {
         if (canvasGroup == null)
             canvasGroup = GetComponent<CanvasGroup>();
+    }
 
-        if (canvasGroup != null)
-        {
-            canvasGroup.interactable = false;
-            canvasGroup.blocksRaycasts = false;
-        }
+    private void SetCanvasInteractable(bool interactable)
+    {
+        if (canvasGroup == null) return;
+
+        canvasGroup.interactable = interactable;
+        canvasGroup.blocksRaycasts = interactable;
+    }
+
+    private void SetArrowInteractable(Image arrow, bool interactable)
+    {
+        if (arrow == null) return;
+
+        arrow.raycastTarget = interactable;
+
+        if (arrow.TryGetComponent(out Button button))
+            button.interactable = interactable;
+    }
+
+    private bool IsArrowReady(Image arrow)
+    {
+        return arrow != null
+            && arrow.gameObject.activeInHierarchy
+            && arrow.raycastTarget
+            && arrow.color.a >= 0.999f;
+    }
+
+    private void RefreshInteractivity()
+    {
+        bool anyArrowReady = IsArrowReady(previousArrow) || IsArrowReady(nextArrow);
+        SetCanvasInteractable(isCanvasFullyVisible && anyArrowReady);
     }
 
     public void Show(string message = null)
@@ -49,7 +79,24 @@ public class SwipeHintUI : MonoBehaviour
 
         gameObject.SetActive(true);
         canvasGroup.DOKill();
-        canvasGroup.DOFade(1f, fadeDuration).SetEase(Ease.OutQuad);
+
+        if (canvasGroup.alpha >= 0.999f)
+        {
+            isCanvasFullyVisible = true;
+            RefreshInteractivity();
+            return;
+        }
+
+        isCanvasFullyVisible = false;
+        SetCanvasInteractable(false);
+
+        canvasGroup.DOFade(1f, fadeDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                isCanvasFullyVisible = true;
+                RefreshInteractivity();
+            });
     }
 
     public void Hide()
@@ -58,6 +105,9 @@ public class SwipeHintUI : MonoBehaviour
             return;
 
         EnsureCanvasGroup();
+        isCanvasFullyVisible = false;
+        SetCanvasInteractable(false);
+
         canvasGroup.DOKill();
         canvasGroup.DOFade(0f, fadeDuration)
             .SetEase(Ease.InQuad)
@@ -67,6 +117,9 @@ public class SwipeHintUI : MonoBehaviour
     public void HideImmediate()
     {
         EnsureCanvasGroup();
+        isCanvasFullyVisible = false;
+        SetCanvasInteractable(false);
+
         if (canvasGroup != null)
         {
             canvasGroup.DOKill();
@@ -89,15 +142,27 @@ public class SwipeHintUI : MonoBehaviour
         if (arrow == null) return;
 
         arrow.DOKill();
-        if (instant)
+        bool shouldBeVisible = targetAlpha >= 0.999f;
+
+        if (instant || Mathf.Approximately(arrow.color.a, targetAlpha))
         {
             Color c = arrow.color;
             c.a = targetAlpha;
             arrow.color = c;
+            SetArrowInteractable(arrow, shouldBeVisible);
+            RefreshInteractivity();
+            return;
         }
-        else
-        {
-            arrow.DOFade(targetAlpha, arrowFadeDuration).SetEase(Ease.OutQuad);
-        }
+
+        SetArrowInteractable(arrow, false);
+        RefreshInteractivity();
+
+        arrow.DOFade(targetAlpha, arrowFadeDuration)
+            .SetEase(Ease.OutQuad)
+            .OnComplete(() =>
+            {
+                SetArrowInteractable(arrow, shouldBeVisible);
+                RefreshInteractivity();
+            });
     }
 }

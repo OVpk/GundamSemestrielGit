@@ -470,6 +470,10 @@ public class FightManager : MonoBehaviour
                 if (!manualMode && GlobalRuntimeDatas.Instance != null && missionData != null)
                 {
                     GlobalRuntimeDatas.Instance.MarkMissionCompleted(missionData);
+                    if (missionData.MustUnlockSkillMenu)
+                        GlobalRuntimeDatas.Instance.areSkillsUnlocked = true;
+                    if (missionData.MustUnlockPaletteMenu)
+                        GlobalRuntimeDatas.Instance.arePalettesUnlocked = true;
                 }
 
                 StopAllCoroutines();
