@@ -202,6 +202,7 @@ GameObject:
   - component: {fileID: 1610565414431943815}
   - component: {fileID: 7173541116194044304}
   - component: {fileID: 388082502689468421}
+  - component: {fileID: 7588901596464925694}
   m_Layer: 0
   m_Name: MechaDisplayer
   m_TagString: Untagged
@@ -257,6 +258,32 @@ MonoBehaviour:
   rightArmModule: {fileID: 0}
   leftLegModule: {fileID: 0}
   rightLegModule: {fileID: 0}
+  equippedSkills:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!95 &7588901596464925694
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462598208761667899}
+  m_Enabled: 1
+  m_Avatar: {fileID: 9000000, guid: 32b2a0fe16740b54db53112ee007ab12, type: 3}
+  m_Controller: {fileID: 9100000, guid: aef996446d785544aad122b0fb5ef2ab, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1805917624250846575
 GameObject:
   m_ObjectHideFlags: 0
